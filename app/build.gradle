@@ -1,0 +1,172 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace = 'com.github.tvbox.osc'
+    compileSdk = 36
+    buildToolsVersion = '36.0.0'
+    ndkVersion = '29.0.14206865'
+
+    defaultConfig {
+        applicationId = 'com.github.mbox.osc.dong'
+        minSdk = 28
+        targetSdk = 36
+        versionCode = 302
+        versionName = '3.2'
+
+        // Room schema output directory.
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments = ["room.schemaLocation": "$projectDir/schemas".toString()]
+            }
+        }
+    }
+
+    // Build one APK for each supported ABI whenever Debug or Release is built.
+    // ABI splits produce standalone APKs and deliberately disable the universal APK.
+    // Expected names: app-arm64-v8a-debug.apk / app-armeabi-v7a-debug.apk
+    //                 app-arm64-v8a-release.apk / app-armeabi-v7a-release.apk
+    splits {
+        abi {
+            enable = true
+            reset()
+            include 'arm64-v8a', 'armeabi-v7a'
+            universalApk = false
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled = false
+        }
+        release {
+            // This app loads JS spiders/JARs with DexClassLoader and calls JNI
+            // wrappers at runtime. Keep Release bytecode un-obfuscated until a
+            // device-tested keep-rule set is available; R8 previously caused
+            // release-only startup/runtime regressions and stopped the build.
+            minifyEnabled = false
+            // Crosswalk 23 embeds legacy resource IDs; keep its resources intact.
+            shrinkResources = false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Keep the existing test/release signing behavior.
+            signingConfig = signingConfigs.debug
+        }
+    }
+
+    buildFeatures {
+        // The app reads BuildConfig.VERSION_NAME / BUILD_TYPE.
+        buildConfig = true
+    }
+
+    packaging {
+        resources {
+            excludes += [
+                'META-INF/DEPENDENCIES',
+                'META-INF/beans.xml',
+                // The app uses Android's Xml.newPullParser() and XStream's DomDriver;
+                // no XmlPullParserFactory service provider is required.
+                'META-INF/services/org.xmlpull.v1.XmlPullParserFactory'
+            ]
+        }
+        jniLibs {
+            // Retain the existing compressed-native-library APK behavior.
+            useLegacyPackaging = true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+}
+
+dependencies {
+    api fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
+
+    implementation 'org.nanohttpd:nanohttpd:2.3.1'
+    // DLNA runtime libraries are already bundled in app/libs:
+    // cling-core-2.1.2.jar, cling-support-2.1.2.jar and the four
+    // seamless-1.1.2 JARs. The fileTree dependency above loads these local
+    // artifacts. Do not add remote Maven coordinates for them: Fourthline's
+    // artifact endpoint times out on some AndroidIDE networks, and resolving
+    // those coordinates would bypass the valid local copies.
+    compileOnly 'javax.enterprise:cdi-api:1.2'
+    compileOnly 'javax.inject:javax.inject:1'
+    compileOnly 'javax.annotation:javax.annotation-api:1.3.2'
+    compileOnly 'javax.servlet:javax.servlet-api:3.1.0'
+    implementation 'com.google.zxing:core:3.3.0'
+    // AndroidX / Material UI dependencies.
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.activity:activity:1.9.3'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.media:media:1.2.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
+    implementation 'androidx.lifecycle:lifecycle-extensions:2.2.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+
+    implementation 'com.squareup.okhttp3:okhttp:3.12.11'
+    // AndroidIDE runs on Android/bionic rather than glibc. Room Compiler 2.3.0
+    // brings sqlite-jdbc 3.25.2, whose native binary cannot load in that host.
+    // Replace only the annotation-processor copy with the AndroidIDE-compatible
+    // sqlite-jdbc release; this dependency is build-time only and is not packaged
+    // into the application APK.
+    annotationProcessor('androidx.room:room-compiler:2.3.0') {
+        exclude group: 'org.xerial', module: 'sqlite-jdbc'
+    }
+    annotationProcessor 'org.xerial:sqlite-jdbc:3.40.1.0'
+    implementation 'androidx.room:room-runtime:2.3.0'
+    implementation 'com.squareup.okio:okio:2.8.0'
+    implementation 'com.github.CymChad:BaseRecyclerViewAdapterHelper:2.9.45-androidx'
+    implementation 'com.kingja.loadsir:loadsir:1.3.8'
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'com.squareup.picasso:picasso:2.71828'
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.16.0'
+    implementation 'me.jessyan:autosize:1.2.1'
+    implementation('com.thoughtworks.xstream:xstream:1.4.15') {
+        // This app constructs XStream with DomDriver, which does not need XPP3.
+        // Android already supplies org.xmlpull.v1 APIs used by Danmu.java.
+        // Packaging xpp3_min duplicates the framework XmlPullParser interface
+        // and makes R8 fail with XmlResourceParser implements program class.
+        exclude group: 'xpp3', module: 'xpp3_min'
+        exclude group: 'xmlpull', module: 'xmlpull'
+    }
+    implementation 'org.greenrobot:eventbus:3.2.0'
+    implementation 'com.orhanobut:hawk:2.0.1'
+    implementation 'com.github.ctiao:DanmakuFlameMaster:0.9.25'
+
+    implementation project(':player')
+    implementation project(':quickjs')
+
+    implementation 'com.lzy.net:okgo:3.0.4'
+    implementation 'com.owen:tv-recyclerview:3.0.0'
+    implementation 'androidx.viewpager2:viewpager2:1.1.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.dynamicanimation:dynamicanimation:1.0.0'
+
+    implementation 'com.github.getActivity:XXPermissions:13.6'
+    implementation 'org.jsoup:jsoup:1.14.1'
+    implementation 'com.github.hedzr:android-file-chooser:v1.2.0-final'
+    implementation 'commons-io:commons-io:2.11.0'
+    implementation 'com.googlecode.juniversalchardet:juniversalchardet:1.0.3'
+    // Cronet 101.4951.41 ships multiple Android artifacts with the same
+    // org.chromium.net namespace, which AGP 9 rejects during manifest merge.
+    // 143.7445.0 gives the split Cronet artifacts distinct namespaces. Keep
+    // cronet-api aligned because cronet-okhttp 0.1.0 requests an older API.
+    implementation 'com.google.net.cronet:cronet-okhttp:0.1.0'
+    implementation 'org.chromium.net:cronet-embedded:143.7445.0'
+    implementation 'org.chromium.net:cronet-api:143.7445.0'
+    implementation 'org.brotli:dec:0.1.2'
+
+    testImplementation 'junit:junit:4.13.2'
+}

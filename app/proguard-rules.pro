@@ -1,0 +1,255 @@
+#############################################
+#
+# 对于一些基本指令的添加
+#
+#############################################
+# R8 runs with the optimized Android default configuration from app/build.gradle.
+# Keep metadata required by annotations, reflection and stack traces, but do not
+# disable R8's normal code shrinking / optimization passes.
+-printmapping proguardMapping.txt
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod,LineNumberTable
+-renamesourcefileattribute SourceFile
+
+# Repackage renamed application/library classes into one compact namespace.
+# Do not combine with -flattenpackagehierarchy: R8 treats them as alternatives.
+-repackageclasses androidx.base
+#############################################
+#
+# Android开发中一些需要保留的公共部分
+#
+#############################################
+
+# Manifest-declared startup components must retain their binary names.
+# (The old Application pattern below used Application.** and did not match App.)
+-keep class com.github.tvbox.osc.base.App { *; }
+-keep class com.github.tvbox.osc.ui.activity.HomeActivity { *; }
+-keep public class * extends android.app.Application { *; }
+
+# 保留我们使用的四大组件，自定义的Application等等这些类不被混淆
+# 因为这些子类都有可能被外部调用
+-keep public class * extends android.app.Activity
+-keep public class * extends android.app.Application.**
+-keep public class * extends android.app.Service
+-keep public class * extends android.content.BroadcastReceiver
+-keep public class * extends android.content.ContentProvider
+-keep public class * extends android.app.backup.BackupAgentHelper
+-keep public class * extends android.preference.Preference
+-keep public class * extends android.view.View
+-keep public class com.android.vending.licensing.ILicensingService.**
+
+# Music notification/session bridge still uses the legacy support-v4 media namespace.
+# Keep only those compatibility classes instead of the entire old support namespace.
+-keep class android.support.v4.media.** { *; }
+
+-dontwarn com.google.android.material.**
+-dontnote com.google.android.material.**
+-dontwarn androidx.**
+# 收缩实验：androidx.** 全量 keep 会让 AndroidX/Media3 完全不 shrink、不混淆（seeds 中 8.7 万 androidx 类）。
+# AndroidX/Media3 各 AAR 已自带正确的 consumer-rules，无需在此全量 keep。
+#-keep class androidx.** { *; }
+#-keep interface androidx.** { *; }
+#-keep public class * extends androidx.**
+
+
+-dontwarn org.fourthline.cling.**
+-keep class org.fourthline.cling.** { *; }
+
+# 保留本地native方法不被混淆
+-keepclasseswithmembernames class * {
+    native <methods>;
+}
+
+# 保留在Activity中的方法参数是view的方法，
+# 这样以来我们在layout中写的onClick就不会被影响
+-keepclassmembers class * extends android.app.Activity{
+    public void *(android.view.View);
+}
+
+# 保留枚举类不被混淆
+-keepclassmembers enum * {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
+
+# 保留需要通过 XML inflate 的自定义 View 构造函数及访问器。
+# 避免对全部 AndroidX/Material View 做全量 keep。
+-keep public class * extends android.view.View{
+    *** get*();
+    void set*(***);
+    public <init>(android.content.Context);
+    public <init>(android.content.Context, android.util.AttributeSet);
+    public <init>(android.content.Context, android.util.AttributeSet, int);
+}
+
+-keep public class * extends androidx.recyclerview.widget.RecyclerView$LayoutManager{
+    *** get*();
+    void set*(***);
+    public <init>(android.content.Context);
+    public <init>(android.content.Context, android.util.AttributeSet);
+    public <init>(android.content.Context, android.util.AttributeSet, int);
+}
+
+-keep class com.orhanobut.hawk.** { *; }
+
+# 保留Parcelable序列化类不被混淆
+-keep class * implements android.os.Parcelable {
+    public static final android.os.Parcelable$Creator *;
+}
+
+# 保留Serializable序列化的类不被混淆
+-keepclassmembers class * implements java.io.Serializable {
+    static final long serialVersionUID;
+    private static final java.io.ObjectStreamField[] serialPersistentFields;
+    !static !transient <fields>;
+    !private <fields>;
+    !private <methods>;
+    private void writeObject(java.io.ObjectOutputStream);
+    private void readObject(java.io.ObjectInputStream);
+    java.lang.Object writeReplace();
+    java.lang.Object readResolve();
+}
+
+# 对于带有回调函数的onXXEvent、**On*Listener的，不能被混淆
+-keepclassmembers class * {
+    void *(**On*Event);
+    void *(**On*Listener);
+}
+#xwalk
+-keep class org.xwalk.core.** { *; }
+-keep class org.crosswalk.engine.** { *; }
+-keep class org.chromium.** { *; }
+-dontwarn android.view.**
+-dontwarn android.media.**
+-dontwarn org.chromium.**
+#okhttp: retain only reachable OkHttp/Okio code; do not keep whole packages.
+-dontwarn okhttp3.**
+#okio
+-dontwarn okio.**
+#loadsir
+-dontwarn com.kingja.loadsir.**
+-keep class com.kingja.loadsir.** {*;}
+#gson
+# Gson specific classes
+-dontwarn sun.misc.**
+#-keep class com.google.gson.stream.** { *; }
+# Application classes that will be serialized/deserialized over Gson
+# Prevent proguard from stripping interface information from TypeAdapter, TypeAdapterFactory,
+# JsonSerializer, JsonDeserializer instances (so they can be used in @JsonAdapter)
+-keep class * extends com.google.gson.TypeAdapter
+-keep class * implements com.google.gson.TypeAdapterFactory
+-keep class * implements com.google.gson.JsonSerializer
+-keep class * implements com.google.gson.JsonDeserializer
+# Prevent R8 from leaving Data object members always null
+-keepclassmembers,allowobfuscation class * {
+  @com.google.gson.annotations.SerializedName <fields>;
+}
+# Gson 通过字段名反序列化源站首页分类和影片列表。
+-keepclassmembers class com.github.tvbox.osc.bean.AbsJson {
+  <fields>;
+}
+-keepclassmembers class com.github.tvbox.osc.bean.AbsJson$* {
+  <fields>;
+}
+# 更新检查的 GitHub Releases 模型：字段全靠 Gson 反射填充。
+# 一旦被裁掉或改名（历史上 assets / name / size 就丢过），
+# 解析结果里 assets 为空，更新弹窗会误报「该版本没有提供与当前设备匹配的安装包」。
+-keep class com.github.tvbox.osc.bean.GithubRelease { *; }
+-keep class com.github.tvbox.osc.bean.GithubRelease$* { *; }
+# 视频缓存磁盘索引元数据（Gson 序列化到 meta.json）
+-keep class com.github.tvbox.osc.videocache.CacheEntryMeta { *; }
+-keepclassmembers class com.github.tvbox.osc.bean.AbsSortJson {
+  <fields>;
+}
+-keepclassmembers class com.github.tvbox.osc.bean.AbsSortJson$* {
+  <fields>;
+}
+-keep,allowobfuscation,allowoptimization class * extends com.google.gson.reflect.TypeToken
+#xstream
+-keep class com.thoughtworks.xstream.converters.extended.SubjectConverter { *; }
+-keep class com.thoughtworks.xstream.converters.extended.ThrowableConverter { *; }
+-keep class com.thoughtworks.xstream.converters.extended.StackTraceElementConverter { *; }
+-keep class com.thoughtworks.xstream.converters.extended.CurrencyConverter { *; }
+-keep class com.thoughtworks.xstream.converters.extended.RegexPatternConverter { *; }
+-keep class com.thoughtworks.xstream.converters.extended.CharsetConverter { *; }
+-keep class com.thoughtworks.xstream.** { *; }
+
+# Android does not ship the optional desktop/JVM XML backends below. The app
+# only constructs XStream with DomDriver (see SourceViewModel), so these
+# integrations are intentionally unavailable and must not make R8 fail.
+# These are optional XStream drivers/converters, not required runtime classes.
+-dontwarn com.bea.xml.stream.**
+-dontwarn com.ctc.wstx.stax.**
+-dontwarn java.awt.**
+-dontwarn java.awt.datatransfer.**
+-dontwarn java.awt.event.**
+-dontwarn java.beans.**
+-dontwarn javax.activation.**
+-dontwarn javax.swing.**
+-dontwarn javax.xml.bind.**
+-dontwarn javax.xml.stream.**
+-dontwarn net.sf.cglib.proxy.**
+-dontwarn nu.xom.**
+-dontwarn org.codehaus.jettison.**
+-dontwarn org.dom4j.**
+-dontwarn org.jdom.**
+-dontwarn org.jdom2.**
+-dontwarn org.joda.time.**
+-dontwarn org.kxml2.io.**
+-dontwarn org.xmlpull.mxp1.**
+#eventbus
+-keepclassmembers class * {
+    @org.greenrobot.eventbus.Subscribe <methods>;
+}
+-keep enum org.greenrobot.eventbus.ThreadMode { *; }
+# And if you use AsyncExecutor:
+-keepclassmembers class * extends org.greenrobot.eventbus.util.ThrowableFailureEvent {
+    <init>(java.lang.Throwable);
+}
+#bugly
+-dontwarn com.tencent.bugly.**
+-keep public class com.tencent.bugly.**{*;}
+
+#dkplayer
+-keep class com.dueeeke.videoplayer.** { *; }
+-dontwarn com.dueeeke.videoplayer.**
+
+# IjkPlayer
+-keep class tv.danmaku.ijk.** { *; }
+-dontwarn tv.danmaku.ijk.**
+
+# AndroidX Media3 (ExoPlayer)
+# media3.** 全量 keep 会让 4.2 万个 Media3 类免于 shrink（dex 中 2854 个类引用）。
+# Media3 各 AAR 自带 consumer-rules，已精确覆盖 DefaultRenderersFactory /
+# DefaultMediaSourceFactory 等字符串反射入口，无需在此重复全量 keep。
+#-keep class androidx.media3.** { *; }
+-dontwarn androidx.media3.**
+
+# 实体类
+#-keep class com.github.tvbox.osc.bean.** { *; }
+#CardView
+-keep class com.github.tvbox.osc.ui.tv.widget.card.**{*;}
+#ViewObj
+-keep class com.github.tvbox.osc.ui.tv.widget.ViewObj{
+    <methods>;
+}
+
+-keep class com.github.catvod.Proxy { *; }
+-keep class com.github.catvod.crawler.*{*;}
+-keep class com.github.catvod.net.** { *; }
+-keepclassmembers class com.github.tvbox.osc.base.App {
+    public android.app.Activity getCurrentActivity();
+}
+-keep class com.github.tvbox.osc.bean.ProxyRule { *; }
+-keep class com.github.tvbox.osc.util.net.** { *; }
+# 迅雷下载模块
+-keep class com.xunlei.downloadlib.** {*;}
+# quickjs引擎
+#-keep class com.github.tvbox.quickjs.** {*;}
+-keep class com.whl.quickjs.** {*;}
+# 支持影视的ali相关的jar
+# ZXing is called directly by QR/scan code; R8 keeps only referenced encoder/decoder paths.
+# Cronet支持http3
+-keep class com.google.net.cronet.**{*;}
+
+# Nano
+-keep class fi.iki.elonen.** { *; }
