@@ -1,5 +1,12 @@
-rootProject.name = "影视仓"
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = "MBox"
 include ':app'
 include ':player'
 include ':quickjs'
-// Current build is Java-only; Python/Chaquopy sources are excluded.

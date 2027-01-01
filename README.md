@@ -1,370 +1,234 @@
-# 影视仓(手机端)
+# 影视仓（手机端）
 
 <p align="center">
-  <strong>面向 Android 手机的 TVBox 竖屏客户端 · 二次开发增强版</strong><br />
-  <sub>Portrait-first Android TVBox client · Enhanced community fork</sub>
+  <strong>面向 Android 手机的 TVBox 风格影视客户端</strong><br>
+  <sub>Android media client · Community-maintained enhanced fork</sub>
 </p>
 
 <p align="center">
-  <a href="https://www.gnu.org/licenses/agpl-3.0.html"><img src="https://img.shields.io/badge/License-AGPL--3.0-blue.svg" alt="AGPL-3.0" /></a>
-  <img src="https://img.shields.io/badge/Language-Java-orange.svg" alt="Java" />
-  <img src="https://img.shields.io/badge/Platform-Android-green.svg" alt="Android" />
-  <img src="https://img.shields.io/badge/ABI-arm64--v8a-lightgrey.svg" alt="arm64-v8a" />
+  <img src="https://img.shields.io/badge/Platform-Android-green" alt="Android">
+  <img src="https://img.shields.io/badge/Language-Java-orange" alt="Java">
+  <img src="https://img.shields.io/badge/Version-3.2-blue" alt="Version 3.2">
+  <img src="https://img.shields.io/badge/License-AGPL--3.0-blue" alt="AGPL-3.0">
 </p>
-
-### 界面
-<table>
-  <tr>
-    <td><img src="https://github.com/1921865594/_Film-and-Television-Warehouse-Mobile-Edition/blob/main/%E6%88%91%E7%9A%84%E9%A1%B5%E9%9D%A2.png" width="450"></td>
-    <td><img src="https://github.com/1921865594/_Film-and-Television-Warehouse-Mobile-Edition/blob/main/%E9%A6%96%E9%A1%B5.png" width="450"></td>
-  </tr>
-</table>
-
-**默认中文说明。** [English](#english)
-
----
 
 ## 项目简介
 
-影视仓 是一款面向 Android 手机的 TVBox 风格影视客户端，采用手机优先的竖屏交互方式。项目保留 TVBox 生态中常见的数据源配置、点播解析、直播、短剧、搜索、弹幕和多播放器能力，并围绕触摸屏使用场景调整首页、详情页、播放器和设置页面。
+影视仓是一款以手机触屏操作为主要目标的 Android 客户端。项目保留 TVBox 风格的数据源配置、点播、直播、短剧和视频播放能力，并在此基础上扩展音乐播放、下载管理、投屏会话、画中画、内容发现、片头片尾跳过及诊断日志等模块。
 
-本仓库是在 **[Gladglod/MBox](https://github.com/Gladglod/MBox)** 的基础上进行的二次开发。该上游项目说明其自身基于 [TVBoxOS](https://github.com/q215613905/TVBoxOS) 改造。因此，本项目的代码来源关系为：
+本仓库是在 [Gladglod/MBox](https://github.com/Gladglod/MBox) 基础上的二次开发；该上游项目说明其基于 [TVBoxOS](https://github.com/q215613905/TVBoxOS) 改造。本项目不是上述项目的官方发行版本，也不代表任何第三方内容平台。
 
-```text
-TVBoxOS
-   └── Gladglod/MBox（手机竖屏版）
-          └── 本仓库 影视仓（二次开发增强版）
-```
+影视仓本身是客户端，不是影视、直播或音乐内容服务器。在线内容取决于用户配置的数据源、第三方接口和网络环境。
 
-本项目不是 Gladglod/MBox 或 TVBoxOS 的官方发布版本。这里的“增强版”指本仓库相对于所提供的 `MBox-main` 原始源码所做的代码修改，具体变化见下文。
+## 界面预览
 
-### 项目定位
+| 首页 | 我的 | 视频播放 |
+|:---:|:---:|:---:|
+| <img src="UI/首页.jpg" alt="首页" width="260"> | <img src="UI/我的页面.jpg" alt="我的页面" width="260"> | <img src="UI/播放页面.jpg" alt="播放页面" width="260"> |
 
-- **客户端，不是影视内容服务器。** 点播、直播和解析内容取决于用户配置的数据源及其服务端；项目不保证第三方源持续可用，也不替第三方内容提供版权授权。
-- **手机优先。** 页面以触摸操作和竖屏浏览为主要设计目标，播放器仍支持横屏全屏等场景。
-- **Java/XML 原生界面。** 当前仓库没有 Kotlin 源文件，也没有 Jetpack Compose 页面；界面主要由 Java、XML 布局和 Android View 组成。
-- **以 ARM64 为当前构建目标。** 当前 Gradle 配置仅打包 `arm64-v8a`，不再提供原始工程中的 32 位 ABI / Python 构建变体。
+## 功能说明
 
-## 功能概览
+### 1. 影视点播
 
-### 基础能力
+- **数据源管理：** 支持导入、添加和切换 TVBox 风格点播配置；可使用站点、解析线路及爬虫配置获取内容。
+- **浏览与搜索：** 支持首页推荐、分类浏览、站内搜索、快速搜索、影片详情、选集和播放线路选择。
+- **首页推荐：** 提供豆瓣热播、当前站点推荐和本地观看历史等来源选项；推荐内容能否打开，仍取决于当前站点是否存在对应资源。
+- **内容发现：** 内置 TMDB 电影 / 电视剧发现页，可按趋势、类型和关键词浏览或查看详情。使用前需要自行配置有效的 TMDB API Key；该页面提供的是内容资料，不代表一定能在当前数据源中播放。
+- **爬虫运行：** 保留 Java Spider / JAR 加载和 QuickJS JavaScript 运行组件。爬虫脚本由数据源提供，脚本兼容性和安全性取决于来源。
 
-| 模块 | 功能说明 |
-| --- | --- |
-| 点播 | 支持配置点播数据源、分类浏览、搜索、影片详情、选集和播放解析；支持 JavaScript / JAR 爬虫加载机制。 |
-| 直播 | 支持直播源配置、频道分组、节目单（EPG）及直播播放设置。 |
-| 短剧 | 支持短剧源管理、短剧分类与短剧内容浏览。 |
-| 播放器 | 集成 ExoPlayer 相关组件及项目内播放器模块，保留 IJK 等原有播放能力；支持倍速、画面比例、字幕、音轨/视频轨、弹幕及投屏相关功能。具体可用能力受设备、媒体格式和数据源影响。 |
-| 弹幕 | 支持弹幕显示参数、自定义弹幕接口及接口测试。 |
-| 数据管理 | 支持播放历史、收藏、本地文件入口和数据源配置管理。 |
-| 扩展能力 | 保留 QuickJS 爬虫运行环境、网络请求、DNS over HTTPS（DoH）等基础组件。 |
+### 2. 直播
 
-### 手机端交互
+- 支持导入直播配置、频道分组、频道切换和直播播放。
+- 提供 EPG 节目单相关页面与显示设置；节目单是否完整取决于配置的 EPG 地址和服务端数据。
+- 直播播放内核、画面比例及相关显示选项可在设置中调整。
 
-- 首页采用顶部分类页签与分页内容布局，底部提供首页、短剧、直播和个人设置等入口。
-- 热门推荐支持 **豆瓣热播、当前数据源推荐、本地播放历史** 三种展示模式。
-- 首页分类可管理显示状态及顺序；底部短剧、直播入口可按需隐藏。
-- 详情页顶部提供内嵌预览播放器，选集横向排列，并支持正序/倒序切换。
-- 播放器支持单击显示/隐藏控制栏、双击播放/暂停或快进/快退、横向拖动进度、左右区域亮度/音量调节，以及竖屏上下滑动切集等手势。部分手势可在设置中关闭或调整。
-- 播放器设置面板根据横竖屏采用侧边抽屉或底部抽屉形式，集中管理解码、画面比例、片头片尾、弹幕、字幕、音轨和解析线路。
-- 「我的」页面采用手机端分组菜单，集中管理数据源、主题、播放历史、收藏、播放设定、界面偏好、播放手势、弹幕和备份同步。
+### 3. 短剧
 
-## 相对于上游原始二次开发的内容
+- 提供独立的短剧浏览入口和短剧源管理页面。
+- 可从已配置的站点分类中识别短剧相关分类，也支持用户管理短剧源及其显示状态。
+- 短剧内容仍由用户配置的点播源提供，并非应用内置内容库。
 
-这里区分了已有能力的增强与本次新增的功能，避免把上游原本就有的 TVBox 基础能力误写成本分支原创。
+### 4. 视频播放器
 
-### 一、已有模块的升级与优化
+- **播放内核：** 播放器模块使用 AndroidX Media3（ExoPlayer）及 Jellyfin FFmpeg 解码扩展，同时保留 IJK / DKPlayer 相关播放组件和 Native 库。
+- **流媒体协议：** 工程集成 HLS、DASH、RTSP、RTMP 等 Media3 扩展；实际能否播放取决于地址、编码格式、设备性能和服务端支持。
+- **播放控制：** 支持倍速、画面比例、播放进度控制，以及播放器提供的音轨、视频轨和字幕相关操作。
+- **弹幕：** 集成弹幕显示组件，并提供弹幕接口、显示样式和播放参数设置。
+- **手势操作：** 播放页提供触摸手势控制；可用手势及具体行为以应用内播放设置为准。
+- **本地播放：** 提供本地文件浏览 / 播放入口。
+- **片头片尾跳过：** 可配置 IntroDB / TheIntroDB 等片头片尾数据源；匹配到影片和集数信息后，可自动跳过片头或按设置处理片尾。数据匹配失败、接口不可用或影片信息不准确时，该功能可能无法生效。
 
-| 模块 | 本次升级内容 | 相关代码位置 |
-| --- | --- | --- |
-| 首页推荐 | 增加独立的豆瓣热播请求与解析逻辑；豆瓣列表使用当前点播站点搜索进入详情，不把豆瓣 subject ID 当作站点视频 ID；推荐数据增加 15 分钟内存缓存。 | `SourceViewModel.java`、`HomeActivity.java` |
-| 首页刷新 | 热门推荐新增下拉刷新；分类列表调整手势拦截方式，直接监听 RecyclerView 触摸事件，改善父容器无法完整收到下拉手势的问题。 | `HotRecommendFragment.java`、`GridFragment.java` |
-| 推荐模式 | 将首页推荐来源明确区分为豆瓣热播、站点推荐和本地历史；站点推荐模式不再错误地用本地播放历史填充站点推荐空列表。 | `HawkConfig.java`、`HomeActivity.java` |
-| 点播线路 | 识别线路集合后不再自动切换到第一条线路；在数据源页面展示线路列表，由用户明确选择后再加载，降低自动选错线路的风险。 | `ApiConfig.java`、`ApiSettingActivity.java` |
-| 数据源历史 | 新增点播配置备注、线路来源映射、历史地址归并及去重；减少线路 URL 被错误保存成独立数据源历史的情况。 | `HistoryHelper.java`、`ApiSettingActivity.java` |
-| 配置备份 | 增加独立 JSON 配置快照导入/导出；先解析和校验备份内容，再覆盖配置白名单；支持随备份保存和恢复自定义壁纸。 | `BackupUtil.java`、`MineSettingActivity.java` |
-| DNS 稳定性 | DoH 关闭、配置为空、索引越界、URL 无效或构建失败时不再强行创建无效 DNS 客户端，改为回退 Android 系统 DNS。 | `OkGoHelper.java` |
-| JavaScript 引擎 | QuickJS 初始化移动到爬虫上下文创建前，并增加进程内一次性初始化保护；QuickJS Android wrapper 同步升级。 | `JsSpider.java`、`quickjs/build.gradle` |
-| 启动诊断 | 在 Application 早期启动阶段安装诊断记录，记录崩溃栈、设备信息、Activity 生命周期及当前进程 logcat，方便定位启动和运行问题。 | `GlobalCrashLogger.java`、`App.java`、`LOG.java` |
-| 设置与导航 | 新增底部短剧/直播入口的隐藏选项，并在隐藏当前所在页面时自动回到首页。 | `MineSettingActivity.java`、`HomeActivity.java` |
+### 5. 视频下载
 
-### 二、本次新增的功能
+- 可从影片详情页选择剧集并创建下载任务。
+- 下载管理支持任务排队、并发控制、暂停、继续、删除和进度展示。
+- 下载器针对直链和 M3U8 分段流分别处理；网络异常、源站限制、加密方式或链接过期均可能导致任务失败。
+- 下载文件保存在应用管理的目录中。下载功能不代表用户因此获得相关作品的复制、保存或传播权利。
 
-#### 1. 网盘凭据管理
+### 6. 投屏与小窗播放
 
-新增「我的 → 网盘 Token」页面，当前覆盖以下凭据类型：
+- **DLNA 投屏：** 可发现兼容的 DLNA 播放设备并发起媒体投送；增加了投屏资源解析、本地媒体代理、队列条目和前台会话服务等实现。
+- **会话控制：** 投屏期间可通过常驻会话服务维持控制和状态更新；实际设备兼容性取决于接收端协议实现和局域网环境。
+- **系统画中画：** 支持 Android 画中画模式。
+- **悬浮小窗：** 另提供应用悬浮层小窗路径，可调整窗口大小 / 位置；需要用户授予“显示在其他应用上层”等相应权限。
 
-| 网盘 | 管理内容 |
-| --- | --- |
-| 阿里云盘 | `refresh_token` |
-| 夸克网盘 | 登录 Cookie |
-| UC 网盘 | 登录 Cookie |
-| 百度网盘 | 登录 Cookie |
+### 7. 音乐模块
 
-支持手动粘贴导入、查看是否已配置和复制凭据；也可以通过应用内 WebView 打开对应登录页面，在登录后尝试自动读取对应 Token / Cookie。
+新版增加独立的音乐入口，包含以下能力：
 
-**安全提示：** 凭据保存在应用私有 `SharedPreferences` 中。当前实现没有为该存储增加 Android Keystore 加密层，因此 Token / Cookie 应按敏感信息管理，不要将其提交到 Git、公开截图或随意发送给他人。配置 JSON 备份不会包含这些网盘凭据。
+- **多平台搜索与歌单：** 代码内提供网易云音乐、QQ 音乐、酷狗、酷我和咪咕等平台的搜索、榜单或歌单接口适配；具体平台可用性会随第三方接口变化。
+- **音源脚本：** 支持导入本地或远程 JavaScript 音源脚本，由脚本解析歌曲播放地址。请只导入可信来源的脚本。
+- **个人音乐库：** 支持收藏、喜欢、最近播放、自建歌单、歌单管理和听歌记录统计。
+- **歌词：** 支持 LRC 行级歌词及部分来源提供的 YRC 逐字歌词，并提供歌词显示、校准等设置。
+- **后台播放：** 提供音乐播放服务、通知栏 / 锁屏控制和桌面歌词；桌面歌词需要悬浮窗权限。
+- **音效处理：** 提供均衡器、低 / 高频处理、增益、立体声、混响、虚拟低音、声道处理、限幅和响度等软件音效组件，并带有预设及系统音效兼容探测。不同设备的实际听感和可用效果会有差异。
+- **缓存与下载：** 提供歌曲缓存管理及音乐下载入口；可在音乐设置中查看或清理缓存。
+- **歌单分享：** 支持歌单二维码 / 海报导出和从图片导入；还提供通过发送端屏幕动态编码、接收端摄像头识别的近距离数据传递方式。该功能传递的是歌单等数据，不是音频无线传输。
+- **音乐备份：** 可单独导出和恢复音乐源、听歌记录、歌单、收藏、喜欢、最近播放及音乐相关设置。
 
-#### 2. TVBox 推送端口二维码扫描
+### 8. 扫码与网盘凭据
 
-新增「我的 → 扫一扫」入口：
+- 提供二维码扫描入口，可识别 TVBox 推送端口地址并在应用内打开对应页面。
+- 提供阿里云盘、夸克网盘、UC 网盘和百度网盘凭据管理；可手动导入，也可在对应登录页面尝试获取 Token / Cookie。
+- 网盘凭据保存在应用私有 `SharedPreferences` 中。当前实现没有额外的 Android Keystore 加密封装；不要公开分享凭据、截图或包含凭据的设备备份。
 
-1. 请求相机权限并扫描二维码；
-2. 识别 TVBox 推送端口二维码中的 IP:端口或 HTTP(S) 地址；
-3. 校验地址后打开内置 WebView 页面；
-4. 端口页面提供刷新、错误重试、本地点播配置历史查看，以及相关配置/凭据的快捷复制入口。
+### 9. 备份与诊断
 
-该功能面向 TVBox 推送端口二维码，不是通用条码管理工具。访问目标设备时，手机需要能够通过当前网络访问二维码中的地址。
+- **影视配置备份：** JSON 备份包含数据源、直播 / EPG / DoH、主题、播放、字幕、弹幕、手势、短剧等配置，并包含观看历史和收藏。恢复时会按备份内容覆盖相应配置；媒体记录采用代码中的更新规则处理。
+- **备份不包含：** 网盘 Token / Cookie、下载中的任务状态和本机下载文件路径，以及其他未列入备份范围的运行时状态。备份文件不等同于完整设备镜像。
+- **崩溃诊断：** 自动记录启动过程、初始化错误和未捕获 Java 异常，写入应用私有目录 `files/crash-reports/`。
+- **运行日志：** 用户可在应用设置中启用公共运行日志；启用成功后写入公共目录 `Download/MBox/`。该功能默认关闭，且需要相应的存储访问条件。日志可能包含设备信息、访问地址和运行细节，分享前请自行检查。
 
-#### 3. 配置备份与同步
+## 新旧版本差异摘要
 
-「我的 → 备份与同步」可将配置导出为 JSON 文件，并通过系统文件选择器选择保存位置；也可从 JSON 文件导入配置。
+下表以压缩包中的 `旧版.zip` 和 `MBox.zip` 源码对比为依据；“新增”指新版相较于所提供旧版源码新增的代码实现，不代表第三方服务永久可用。
 
-备份范围包括数据源地址与线路、EPG / DoH、直播源、短剧源、主题与自定义壁纸、首页布局和分类顺序、播放设定、字幕、界面偏好、播放手势及弹幕设置等。
+| 类别 | 新版新增 / 改进 |
+|---|---|
+| 新增音乐中心 | 新增独立音乐页面、多平台搜索 / 歌单、音源脚本、歌词、歌单管理、后台播放、桌面歌词、音效、歌单二维码 / 屏幕对传及音乐备份。 |
+| 新增视频下载 | 新增点播下载队列、M3U8 / 直链下载、任务暂停 / 继续、进度和下载管理页面。 |
+| 新增片头片尾处理 | 新增 IntroDB / TheIntroDB 接口管理和自动跳过逻辑。 |
+| 新增内容发现 | 新增 TMDB 电影 / 电视剧发现、筛选、搜索和详情页面。 |
+| 新增播放形态 | 新增系统画中画和自定义悬浮小窗播放。 |
+| 投屏增强 | 新增投屏会话前台服务、媒体代理、来源解析和队列数据结构，强化投屏期间的会话管理。 |
+| 诊断能力 | 新增启动阶段记录、崩溃报告和可选的公共运行日志。 |
+| 播放器升级 | ExoPlayer 2.19.1 迁移到 AndroidX Media3 1.11.1；FFmpeg 扩展切换到 Media3 版本，同时保留 IJK / DKPlayer 相关实现。 |
+| 构建目标调整 | Java 源码级别由 Java 8 提升至 Java 21；最低 Android 版本由 API 21 提升至 API 28；目标 SDK 调整为 API 36。 |
+| ABI 调整 | 由旧版仅 `arm64-v8a` 的单 APK，改为 `arm64-v8a` 和 `armeabi-v7a` 两种独立 APK，不生成 universal APK。 |
+| 备份增强 | 影视配置备份加入观看历史和收藏数据；音乐模块增加独立备份 / 恢复。 |
+| 界面与交互 | 新增音乐导航入口、音乐和播放器相关页面 / 控件及多组界面资源；多个已有首页、播放、设置、数据源和投屏类代码同步调整。 |
 
-以下内容**不包含在该 JSON 配置备份中**：
+> 旧版与新版的 Gradle Wrapper 均为 9.6.0，Android Gradle Plugin 均为 9.5.0；这两项并非此次版本差异。
 
-- 播放历史、收藏及其他媒体数据库内容；
-- 网盘登录 Token / Cookie；
-- 不在备份配置白名单中的运行时状态。
+## 开发环境要求
 
-导入采用配置白名单完整覆盖语义：备份文件中缺失的白名单配置会被清除并回到应用默认值。导入前请先确认文件来源，并建议保留一份当前配置备份。
+以下信息直接来自当前 `build.gradle`、`gradle-wrapper.properties` 和 `gradle-daemon-jvm.properties`：
 
-#### 4. 全局崩溃与运行诊断
-
-新增 `GlobalCrashLogger`：
-
-- 尽早安装未捕获异常处理器，记录致命异常和堆栈；
-- 记录应用版本、Android 版本、设备型号、ABI 等设备信息；
-- 记录 Activity 生命周期及应用初始化阶段标记；
-- 捕获当前进程 logcat，单次采集上限为 8 MiB；
-- 日志写入应用私有目录 `files/diagnostics/`，每次进程启动时清理该目录中的旧 `.log` 文件。
-
-诊断日志可能包含设备信息及应用运行期间产生的日志。向他人提交日志前，请先检查是否包含个人信息、访问地址或其他敏感内容。
-
-## 开发环境与构建依赖
-
-以下版本以当前仓库 Gradle 配置为准。
-
-| 项目 | 版本 / 配置 |
-| --- | --- |
-| JDK | **17**（运行 Gradle / Android Gradle Plugin） |
+| 项目 | 当前要求 |
+|---|---|
+| JDK / Gradle Daemon | **JDK 21** |
 | Android Gradle Plugin | **9.5.0** |
 | Gradle Wrapper | **9.6.0** |
-| Android Compile SDK | **API 37** |
-| Android Build Tools | AGP 9.5.0 默认版本 **36.0.0**；如本机配置不同，以 Gradle Sync 提示为准 |
-| minSdkVersion | **21**（Android 5.0） |
-| targetSdkVersion | **28** |
-| Java source / target compatibility | **Java 8** |
-| 构建变体 | `java`（仅 Java 构建变体） |
-| Native ABI | **arm64-v8a** |
+| Android Compile SDK | **API 36** |
+| Android Build Tools | **36.0.0** |
+| Android NDK | **29.0.14206865** |
+| Java source / target | **Java 21** |
+| minSdk | **28（Android 9）** |
+| targetSdk | **36** |
 | applicationId | `com.github.mbox.osc.dong` |
-| Android namespace | `com.github.tvbox.osc` |
-| versionName / versionCode | `3.0` / `3` |
+| namespace | `com.github.tvbox.osc` |
+| versionName / versionCode | `3.2` / `302` |
+| ABI | `arm64-v8a`、`armeabi-v7a`，分别打包 |
 
-### 主要依赖组件
+### 开发前准备
 
-| 类别 | 主要依赖 |
-| --- | --- |
-| Android UI | AndroidX AppCompat 1.3.0、RecyclerView 1.2.1、ViewPager2 1.0.0、Material 1.4.0、ConstraintLayout 2.0.4、SwipeRefreshLayout 1.1.0 |
-| 图片与列表 | Glide 4.16.0、Picasso 2.71828、BaseRecyclerViewAdapterHelper 2.9.45、LoadSir 1.3.8、AutoSize 1.2.1 |
-| 网络 | OkHttp 3.12.11、OkGo 3.0.4、Cronet OkHttp adapter 0.1.0、Cronet Embedded 101.4951.41、Brotli 0.1.2 |
-| 播放 | ExoPlayer 2.19.1、Jellyfin FFmpeg Extension 2.19.1+1、DKPlayer UI 3.3.5，以及项目内 IJK / Native 播放组件 |
-| JavaScript | QuickJS Android wrapper 3.2.3 |
-| 数据与解析 | Room 2.3.0、Hawk 2.0.1、Gson 2.10.1、XStream 1.4.15、Jsoup 1.14.1 |
-| 其他 | ZXing 3.3.0、DanmakuFlameMaster 0.9.25、NanoHTTPD 2.3.1、Cling 2.1.2、XXPermissions 13.6 |
+1. 安装支持 Android Gradle Plugin 9.5.0 的 Android Studio 或兼容 Android Gradle 构建环境。
+2. 安装并选择 **JDK 21** 作为 Gradle JDK；命令行构建时可通过 `JAVA_HOME` 指向 JDK 21。
+3. 在 Android SDK Manager 中安装 Android 36 Platform、Build Tools 36.0.0 和 NDK 29.0.14206865。
+4. 首次同步 / 构建时需能够访问 Google Maven、Maven Central、JitPack 及工程配置的镜像仓库，以下载依赖。
 
-此外，`app/libs/` 中还包含项目直接引用的本地 JAR / AAR；播放器模块内含 `arm64-v8a` 预编译 Native 库。当前工程没有配置需要单独编译的 C/C++ `externalNativeBuild` 任务，也没有在 Gradle 中锁定 NDK 版本。
+### 构建命令
 
-### 构建 Debug APK
+在项目根目录（包含 `settings.gradle` 和 `gradlew` 的 `MBox/` 目录）执行：
 
-在项目根目录执行：
-
-**Windows**
+**Windows：**
 
 ```bat
-gradlew.bat :app:assembleJavaDebug
+gradlew.bat :app:assembleDebug
 ```
 
-**macOS / Linux**
+**macOS / Linux：**
 
 ```bash
 chmod +x gradlew
-./gradlew :app:assembleJavaDebug
-```
-
-默认 Debug APK 输出位置：
-
-```text
-app/build/outputs/apk/java/debug/MBox_debug-java.apk
+./gradlew :app:assembleDebug
 ```
 
 构建 Release：
 
 ```bash
-./gradlew :app:assembleJavaRelease
+./gradlew :app:assembleRelease
 ```
 
-Release APK 默认输出位置：
+当前未定义 `java` 等 product flavor。ABI split 已启用且 `universalApk = false`，因此每种构建类型会分别产生以下架构 APK：
 
 ```text
-app/build/outputs/apk/java/release/MBox_release-java.apk
+app/build/outputs/apk/debug/app-arm64-v8a-debug.apk
+app/build/outputs/apk/debug/app-armeabi-v7a-debug.apk
+
+app/build/outputs/apk/release/app-arm64-v8a-release.apk
+app/build/outputs/apk/release/app-armeabi-v7a-release.apk
 ```
 
-> **发布前必须检查签名配置：** 当前 `app/build.gradle` 的 `release` 构建类型使用 `signingConfigs.debug`。这适合当前工程调试流程，不应直接视为正式发布签名。公开分发前，请配置自己的 Release keystore，并妥善保管签名文件与密码。
+实际文件名和输出目录以本机 Gradle 构建结果为准。当前 README 更新过程中未执行完整 APK 构建验证。
 
-### 运行与调试
-
-```bash
-# 查看系统崩溃缓冲区
-adb logcat -b crash -d
-
-# 查看 Activity / 应用崩溃事件
-adb logcat -b events -d | grep am_crash
-
-# 查看弹幕加载链路
-adb logcat -s echo-danmu
-
-# 查看本应用诊断日志标签
-adb logcat -s MBox-Diagnostic
-```
-
-应用私有诊断文件目录为：
-
-```text
-/data/user/0/com.github.mbox.osc.dong/files/diagnostics/
-```
-
-不同 Android 版本及设备上，实际数据目录可能因系统实现而略有不同；普通文件管理器通常无法直接访问该私有目录。
-
-## 项目结构
+### 主要工程模块
 
 ```text
 MBox/
-├── app/                      # Android 应用：界面、业务逻辑、数据源、设置、资源
-│   ├── libs/                 # 本地 JAR / AAR 依赖
-│   ├── schemas/              # Room 数据库 Schema
-│   └── src/main/
-│       ├── assets/           # JS 库、EPG 数据等资源
-│       ├── java/             # Java 业务代码
-│       └── res/              # XML 布局、图片、字符串、主题等资源
-├── player/                   # 播放器封装及 arm64-v8a Native 库
-├── quickjs/                  # QuickJS Android 桥接模块
-├── gradle/wrapper/           # Gradle Wrapper
-├── build.gradle              # 根工程构建配置
-├── settings.gradle           # 模块配置
-└── gradle.properties         # Gradle / AndroidX / AGP 项目设置
+├── app/       # 应用页面、数据源、点播 / 直播、音乐、下载、投屏、设置及资源
+├── player/    # Media3 / IJK / DKPlayer 播放器封装与 Native 库
+├── quickjs/   # QuickJS JavaScript 运行与 Android 桥接模块
+├── gradle/    # Gradle Wrapper 配置
+├── build.gradle
+├── settings.gradle
+└── README.md
 ```
 
-**构建变体说明：** 原始 `MBox-main` 工程包含 `pyramid` / Chaquopy 相关 Python 模块和多种 32 位、64 位构建变体；当前仓库的 `settings.gradle` 已移除 `pyramid`，`app` 仅保留 `java` flavor，播放器 Native 库和 ABI 过滤也仅保留 `arm64-v8a`。因此，不能再使用旧工程的 `assembleJava64Debug`、`python32` 或 `python64` 等任务名。
+## 已知限制与安全注意事项
 
-## 数据源配置
+1. **系统版本：** 最低为 Android 9（API 28）；Android 8.1 及更早版本不在当前构建支持范围。
+2. **CPU 架构：** 仅输出 ARM64 和 ARMv7 APK；不提供 x86 / x86_64，也不生成通用架构 APK。安装时应选择与设备 ABI 匹配的文件。
+3. **第三方服务：** 数据源、解析接口、TMDB、IntroDB / TheIntroDB、音乐平台和网盘登录页面都由第三方维护，接口、授权策略、地区限制和服务可用性可能变化。
+4. **媒体兼容性：** 解码能力取决于设备硬件、系统解码器、FFmpeg 扩展和媒体编码格式；不能保证所有视频、音频或直播地址都可播放。
+5. **账号凭据：** 网盘 Token / Cookie 当前存于应用私有 SharedPreferences，未增加 Keystore 加密层。请勿将凭据提交到仓库或发送到公开渠道。
+6. **日志隐私：** 私有崩溃报告位于应用私有目录；公共运行日志需要用户主动启用并写入 `Download/MBox/`。日志可能包含设备型号、网络地址、接口 URL 或其他运行信息，发布前请先脱敏。
+7. **权限：** 相机、通知、后台服务、网络 / Wi-Fi、存储和悬浮窗权限分别用于扫码、后台播放 / 下载 / 投屏、访问网络或显示小窗。拒绝授权会使对应功能不可用。
+8. **Release 签名：** 当前 `release` 构建仍使用 `signingConfigs.debug`。正式发布前必须换成开发者自行管理的 Release keystore；不要把调试签名当作正式产品签名。
+9. **代码混淆：** 当前 Release 配置关闭代码压缩 / 混淆和资源收缩，以减少动态加载的 JAR、JavaScript 和 JNI 相关运行风险。发布优化应在充分测试后单独调整。
+10. **构建验证：** README 中的配置是对源码的静态核对结果，不代表已在所有 IDE、SDK 镜像或设备上完成编译和兼容性测试。
 
-点播和直播内容由用户自行配置。数据源一般通过「我的 → 数据源地址」导入或填写；应用保留 TVBox 风格的配置结构，常见字段包括：
 
-```json
-{
-  "spider": "./your.jar",
-  "wallpaper": "./api/img",
-  "sites": [],
-  "parses": [],
-  "hosts": [],
-  "lives": [],
-  "rules": [],
-  "doh": []
-}
-```
+## 赞赏
+<img src="赞赏.png" alt="欢迎赞赏" width="480">
 
-常用字段说明：
 
-| 字段 | 作用 |
-| --- | --- |
-| `spider` | 爬虫 / Spider JAR 地址或路径 |
-| `wallpaper` | 数据源壁纸地址 |
-| `sites` | 点播站点列表 |
-| `parses` | 播放解析线路 |
-| `hosts` | 域名与 IP 映射规则 |
-| `lives` | 直播源配置 |
-| `rules` | 嗅探或代理规则 |
-| `doh` | DoH DNS 配置 |
+## 免责声明
 
-实际字段格式、请求方式和可用性以所使用的数据源规范为准。请仅使用自己有权访问和使用的服务与内容。
-
-## 已知限制与注意事项
-
-1. **仅支持 ARM64 APK。** 只提供 `arm64-v8a` ABI；仅支持 32 位 ARM 的设备不在当前构建目标内。
-2. **最低 Android 版本为 API 21。** 工程中部分播放器子模块声明的 minSdk 较低，但最终应用 flavor 的最低版本为 API 21。
-3. **Python 爬虫构建已移除。** 当前工程为 Java flavor，不包含原始工程中的 `pyramid` / Chaquopy Python 构建链路；QuickJS JavaScript 爬虫仍保留。
-4. **网盘凭据属于敏感数据。** 当前存储使用应用私有 SharedPreferences，未见额外的 Keystore 加密封装；不要公开分享凭据或含凭据的调试信息。
-5. **配置备份不是完整设备迁移包。** 它不包含播放历史、收藏、媒体数据库和网盘凭据；导入会覆盖配置白名单，建议导入前先备份当前设置。
-6. **第三方接口存在变动风险。** 豆瓣热播、用户配置的数据源、解析接口、网盘登录站点等均依赖外部服务，其接口、访问限制或服务状态变化可能影响相关功能。
-7. **Release 签名需自行配置。** 当前 Release 构建使用 Debug 签名配置，正式发布前必须替换。
-8. **构建尚未在此处执行验证。** 本 README 的环境与任务名称来自本次源码配置检查；实际构建仍取决于本机 Android SDK、网络仓库可用性和所用 IDE / 构建环境。
-
-### 赞赏
-![赞赏](https://github.com/1921865594/Lemon-IPTV-v2/blob/main/mmexport1733804547365.png)
+1. **用途与责任：** 本项目仅提供媒体客户端及相关技术功能，不提供、托管或授权任何影视、电视直播、音乐作品、字幕、弹幕或第三方数据源。用户应自行确认数据源、播放地址、下载内容和分享行为具有合法授权，并遵守所在地法律法规及相关平台服务条款。
+2. **版权与传播：** 用户不得利用本软件访问、下载、复制、录制、传播或商业利用其无权使用的作品或服务。因用户自行配置的数据源、脚本、接口、账号或操作引发的版权、合同、隐私或其他争议，由用户自行承担相应责任。
+3. **第三方服务：** 本项目与 TMDB、音乐平台、网盘服务商、数据源站点及其他第三方服务不存在当然的隶属、代理或背书关系。第三方服务的准确性、持续可用性、内容合法性和安全性由相应服务提供方负责；本项目不作保证。
+4. **账号与数据安全：** 用户应妥善保管账号、Token、Cookie、备份文件及日志。不得将个人凭据或敏感日志公开发布。使用扫码、网页登录、局域网投屏和第三方脚本前，应确认目标设备、站点及脚本来源可信。
+5. **风险自担：** 软件按现状提供，不对持续可用性、无错误运行、播放成功率、第三方接口兼容性或特定用途作明示或默示保证。因使用、无法使用或依赖第三方服务造成的直接或间接损失，应依适用法律和具体责任认定处理。
+6. **开源与第三方许可：** 项目许可证不替代用户对第三方数据源、服务、媒体内容和依赖组件的授权义务。使用、修改和再分发源码或二进制文件时，还应遵守本项目及每个第三方组件各自适用的许可证。
 
 ## 开源协议与致谢
 
-本仓库包含的 `LICENSE` 文件为 **GNU Affero General Public License v3.0（AGPL-3.0）**。本次检查的优化版与原始 `MBox-main` 中的 `LICENSE` 文件内容一致，因此这里保留原有协议，不擅自更换许可证，也不虚构原作者或版权归属。
+本仓库包含的 `LICENSE` 文件为 **GNU Affero General Public License v3.0（AGPL-3.0）**。重新分发源码或修改版本时，请保留适用的版权声明和许可证文本，并履行 AGPL-3.0 规定的义务；通过网络向用户提供修改版程序交互服务时，应特别阅读第 13 条。`app/libs/` 和播放器 `jniLibs/` 中的第三方 JAR / AAR / Native 二进制文件，仍须分别遵守其原有许可条款。
 
-- 许可证全文：[LICENSE](./LICENSE)
-- 协议正文：[GNU AGPL v3.0](https://www.gnu.org/licenses/agpl-3.0.html)
+- 许可证文件：[LICENSE](./LICENSE)
+- AGPL-3.0 正文：https://www.gnu.org/licenses/agpl-3.0.html
 - 直接上游：[Gladglod/MBox](https://github.com/Gladglod/MBox)
 - 上游基础项目：[TVBoxOS](https://github.com/q215613905/TVBoxOS)
 
-根据 AGPL-3.0 分发本项目或其修改版本时，应保留适用的版权声明、许可证文本和上游归属信息，并履行相应的源代码提供义务。若将修改后的程序作为网络服务向用户提供交互，还应特别阅读 AGPL-3.0 第 13 条关于远程网络交互的要求。第三方依赖、预编译 Native 库及本地 JAR / AAR 仍须分别遵守其各自许可证；本项目的 AGPL 声明不会自动替代这些依赖的许可条款。
-
-> 本节为项目开源信息说明，不构成法律意见。若要公开发布二进制包或提供在线服务，请逐项核对上游和第三方组件的版权声明与许可证要求。
-
----
-
-## English
-
-### Overview
-
-MBox is an Android TVBox-style media client designed primarily for portrait-oriented phones. It retains the TVBox-style source configuration and playback architecture while adapting browsing, video details, player controls, and settings for touch interaction.
-
-This repository is a community-maintained derivative of [Gladglod/MBox](https://github.com/Gladglod/MBox). The direct upstream project describes itself as being based on [TVBoxOS](https://github.com/q215613905/TVBoxOS). This repository is not an official release of either upstream project.
-
-### Main capabilities
-
-- Video-on-demand browsing, source configuration, search, detail pages, episode selection, and playback parsing.
-- Live TV channels, groups, EPG data, and playback preferences.
-- Short-drama source management and browsing.
-- Multiple playback components, danmaku, subtitles, playback gestures, and casting-related features.
-- Three home recommendation modes: Douban hot titles, the active source's recommendations, and local watch history.
-- User-selectable API lines, named source-history entries, and normalized/deduplicated API history.
-- QR scanning for TVBox push-port addresses and an embedded WebView for the scanned endpoint.
-- Credential management for Aliyun Drive, Quark, UC, and Baidu Netdisk. Credentials can be imported, copied, or acquired through the in-app login WebView.
-- JSON configuration backup and restore, including custom wallpaper assets. Watch history, favorites, media databases, and cloud-drive credentials are excluded.
-- App-private crash and runtime diagnostics, including exception stacks, device metadata, Activity lifecycle events, and a capped current-process logcat capture.
-
-### Development environment
-
-| Item | Configuration |
-| --- | --- |
-| JDK | 17 |
-| Android Gradle Plugin | 9.5.0 |
-| Gradle Wrapper | 9.6.0 |
-| Compile SDK | Android API 37 |
-| Build Tools | 36.0.0 (AGP default) |
-| minSdk / targetSdk | 21 / 28 |
-| Java compatibility | Java 8 source and target |
-| Build flavor | `java` only |
-| ABI | `arm64-v8a` only |
-| Application ID | `com.github.mbox.osc.dong` |
-
-Build a debug APK from the project root:
-
-```bash
-./gradlew :app:assembleJavaDebug
-```
-
-The default output is `app/build/outputs/apk/java/debug/MBox_debug-java.apk`.
-
-**Release-signing note:** the current `release` build type uses the debug signing configuration. Configure a private release keystore before distributing a production APK.
-
-### License
-
-This repository includes the **GNU Affero General Public License v3.0 (AGPL-3.0)** in [`LICENSE`](./LICENSE). Preserve the applicable upstream copyright and license notices when redistributing this project or modified versions. Third-party libraries and bundled binaries remain subject to their own licenses. See the [full AGPL-3.0 text](https://www.gnu.org/licenses/agpl-3.0.html), especially Section 13 for network interaction with modified versions.
+--
