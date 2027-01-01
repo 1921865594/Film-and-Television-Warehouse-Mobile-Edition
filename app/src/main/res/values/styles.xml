@@ -1,0 +1,93 @@
+<resources>
+    <style name="AppTheme" parent="MBoxTheme.M3Base">
+        <item name="colorPrimaryDark">@color/ui_bg</item>
+        <item name="colorAccent">?attr/uiAccent</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar" parent="AppTheme">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:keepScreenOn">true</item>
+        <!-- 边到边：系统栏透明，页面底色（windowBackground = ui_bg）透上来；
+             图标明暗由 ThemeUtil 用 WindowInsetsControllerCompat 按主题动态设置 -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <!-- windowBackground 跟随 AppTheme 的 @color/ui_bg，日间 / 夜间自动切换 -->
+    </style>
+    <!-- 自定义dialog样式：S1b 补默认主题色属性（BaseDialog 构造时会按用户选择 applyStyle 覆盖） -->
+    <style name="CustomDialogStyle" parent="@android:style/Theme.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowFrame">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="uiAccent">@color/palette_mint_accent</item>
+        <item name="uiAccentPressed">@color/palette_mint_pressed</item>
+        <item name="uiAccentDisabled">@color/palette_mint_disabled</item>
+        <item name="uiOnAccent">@color/palette_mint_on</item>
+        <item name="uiAccentSoft">@color/palette_mint_soft</item>
+        <item name="uiAccentIndicatorFill">@color/palette_mint_indicator_fill</item>
+        <item name="uiAccentIndicatorStroke">@color/palette_mint_indicator_stroke</item>
+    </style>
+    <style name="CustomDialogStyleDim" parent="@android:style/Theme.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowFrame">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="uiAccent">@color/palette_mint_accent</item>
+        <item name="uiAccentPressed">@color/palette_mint_pressed</item>
+        <item name="uiAccentDisabled">@color/palette_mint_disabled</item>
+        <item name="uiOnAccent">@color/palette_mint_on</item>
+        <item name="uiAccentSoft">@color/palette_mint_soft</item>
+        <item name="uiAccentIndicatorFill">@color/palette_mint_indicator_fill</item>
+        <item name="uiAccentIndicatorStroke">@color/palette_mint_indicator_stroke</item>
+    </style>
+
+    <style name="TextAppearance.App.Tab" parent="TextAppearance.Design.Tab">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <!--
+      「我的」设置行的下拉菜单（PopupWindow）进出动效：
+      进入 —— 菜单从行下方向下落 12% + 淡入；退出 —— 上收 6% + 淡出。
+      菜单项内部再叠加逐项 25ms 的淡入，形成"拉开一层帘"的层次。
+    -->
+    <style name="MineDropdownPopup">
+        <item name="android:windowEnterAnimation">@anim/dropdown_in</item>
+        <item name="android:windowExitAnimation">@anim/dropdown_out</item>
+    </style>
+
+    <!-- iOS 玻璃底部抽屉（半屏选择面板）的窗口进出动效 -->
+    <style name="BottomSheetDialogAnim">
+        <item name="android:windowEnterAnimation">@anim/sheet_in</item>
+        <item name="android:windowExitAnimation">@anim/sheet_out</item>
+    </style>
+
+    <!-- 左侧滑出抽屉（自建/收藏歌单选择）的窗口进出动效 -->
+    <style name="LeftDrawerDialogAnim">
+        <item name="android:windowEnterAnimation">@anim/drawer_in</item>
+        <item name="android:windowExitAnimation">@anim/drawer_out</item>
+    </style>
+
+    <style name="epg_window_btn">
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/item_bg_selector_right</item>
+        <item name="android:paddingLeft">0dip</item>
+        <item name="android:paddingRight">0dip</item>
+        <item name="android:focusable">false</item>
+        <item name="android:focusableInTouchMode">false</item>
+        <item name="android:clickable">true</item>
+        <item name="android:drawablePadding">10.0dip</item>
+        <item name="android:radius">10dp</item>
+    </style>
+</resources>

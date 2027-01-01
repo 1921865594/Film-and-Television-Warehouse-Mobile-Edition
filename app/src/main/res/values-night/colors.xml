@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  夜间主题：只覆盖 values/colors.xml 里那套「界面语义色」。
+  原来的 color_XXX 系列是绝对色（大量用在播放器深色浮层上），这里刻意不覆盖，
+  避免夜间模式下播放器控制条被一起改色。
+-->
+<resources>
+    <color name="ui_bg">#FF0E0E12</color>
+    <color name="ui_surface">#FF14141A</color>
+    <color name="ui_surface_alt">#FF1F1F26</color>
+    <color name="ui_surface_pressed">#FF2A2A33</color>
+    <color name="ui_bar_bg">#FF17171C</color>
+    <color name="ui_text_primary">#FFFFFFFF</color>
+    <color name="ui_text_secondary">#BBFFFFFF</color>
+    <color name="mine_stat_play">#99FFFFFF</color>
+    <color name="nav_label_idle">#BBFFFFFF</color>
+    <color name="ui_text_tertiary">#6CFFFFFF</color>
+    <color name="ui_text_hint">#66FFFFFF</color>
+    <color name="ui_divider">#1FFFFFFF</color>
+    <color name="ui_icon">#FFFFFFFF</color>
+    <color name="ui_chip_bg">#1FFFFFFF</color>
+    <color name="ui_accent">#FF3EB489</color>
+    <color name="ui_accent_pressed">#FF2F9E75</color>
+    <color name="ui_accent_disabled">#663EB489</color>
+    <color name="ui_on_accent">#FF07110F</color>
+    <color name="ui_link">#FF6EA8FF</color>
+    <color name="ui_muted">#FF7A7A7A</color>
+    <color name="ui_danger">#FFFF6B6B</color>
+    <color name="ui_accent_soft">#1A3EB489</color>
+    <!-- 夜间：薄荷绿实心胶囊 + 白字，贴近深色玻璃稿 -->
+    <color name="ui_home_tab_selected_bg">#FF3EB489</color>
+    <color name="ui_home_tab_selected_text">#FFFFFFFF</color>
+    <color name="ui_home_tab_normal_bg">#1FFFFFFF</color>
+    <color name="ui_home_tab_normal_stroke">#2EFFFFFF</color>
+    <color name="ui_poster_border">#40FFFFFF</color>
+
+    <!-- 夜间玻璃：低透明白 + 亮描边 -->
+    <color name="music_glass_fill">#1FFFFFFF</color>
+    <color name="music_glass_fill_top">#33FFFFFF</color>
+    <color name="music_glass_stroke">#33FFFFFF</color>
+    <color name="music_glass_shadow">#33000000</color>
+    <color name="ui_poster_placeholder">#FF1E1E1E</color>
+    <color name="ui_poster_stroke">#24FFFFFF</color>
+    <color name="ui_material">#F50E0E12</color>
+
+    <!-- 弹窗调色板：夜间保持深色面板（日间那套浅色在 values/colors.xml 里） -->
+    <!-- S1d：弹窗面板统一为约 90% 不透明的实玻璃（日间 #E6F8F9FB / 夜间 #E61A1D26） -->
+    <color name="dialog_panel_bg">#C71D202A</color>
+    <color name="dialog_panel_stroke">#33FFFFFF</color>
+    <color name="dialog_control_bg">#73353744</color>
+    <color name="dialog_control_bg_focused">#B81890FF</color>
+    <color name="dialog_control_stroke">#22FFFFFF</color>
+    <color name="dialog_control_stroke_focused">#CC3EB489</color>
+    <color name="dialog_input_bg">#59353744</color>
+    <color name="dialog_text_primary">#FFFFFFFF</color>
+    <color name="dialog_text_hint">#80FFFFFF</color>
+
+    <!-- Liquid Glass：夜间是带 alpha 的深灰玻璃，描边换成极淡的亮色（深底上才看得见边缘） -->
+    <color name="glass_bar_bg">#991E1E22</color>
+    <color name="glass_bar_stroke">#33FFFFFF</color>
+    <color name="glass_bar_highlight">#1AFFFFFF</color>
+    <color name="glass_menu_bg">#F21B1B20</color>
+    <color name="glass_menu_stroke">#2EFFFFFF</color>
+    <!-- 「我的」页分组玻璃容器：夜间深灰玻璃（略更实，深底上白字才稳），亮边勾轮廓 -->
+    <color name="glass_card_fill">#DD14141A</color>
+    <color name="glass_card_stroke">#2EFFFFFF</color>
+    <color name="glass_card_highlight">#26FFFFFF</color>
+    <!-- S1b 精修：氛围光斑背景上的「主题色薄雾」玻璃卡片（夜间：更透的深玻璃 + 主题色薄雾 + 主题色描边） -->
+    <color name="glass_aura_card_fill_top">#C716161D</color>
+    <color name="glass_aura_card_fill">#A614141A</color>
+    <!-- 对话框内的行条/胶囊按钮：夜间为深玻璃行，靠亮描边在深面板上分层 -->
+    <color name="glass_row_fill">#4D10141A</color>
+    <color name="glass_row_stroke">#2EFFFFFF</color>
+
+    <!-- 开关：夜间关闭态轨道提亮一档，深色滑块靠细亮边跟轨道拉开层次 -->
+    <color name="switch_track_off">#33FFFFFF</color>
+    <color name="switch_thumb_stroke">#2EFFFFFF</color>
+
+    <color name="glass_indicator_fill">#1F3EB489</color>
+    <color name="glass_indicator_stroke">#5C3EB489</color>
+    <color name="glass_indicator_highlight">#1FFFFFFF</color>
+
+    <!-- 音乐模块点缀色：夜间整体提亮，保证在深底上的对比 -->
+    <color name="music_tone_green">#FF22C55E</color>
+    <color name="music_tone_purple">#FFA78BFA</color>
+    <color name="music_tone_blue">#FF3B82F6</color>
+    <color name="music_tone_cyan">#FF38BDF8</color>
+    <color name="music_tone_amber">#FFF59E0B</color>
+    <color name="music_tone_pink">#FFF472B6</color>
+    <color name="music_on_tone">#FFFFFFFF</color>
+    <color name="music_scrim_top">#000E0E12</color>
+    <color name="music_scrim_bottom">#F20E0E12</color>
+    <color name="music_favorite_red">#FFFF5C7A</color>
+    <color name="music_search_icon">#FF9CA3AF</color>
+
+    <!-- 音乐向上抽屉：夜间改为深底浅字，与整体 UI 一致 -->
+    <color name="music_track_sheet_bg">#FF14141A</color>
+    <!-- 音乐抽屉玻璃底：夜间约 70% 不透明，透出播放页氛围色又不失深底浅字可读性 -->
+    <color name="music_sheet_glass_bg">#B31D202A</color>
+    <color name="music_sheet_highlight">#1FFFFFFF</color>
+    <color name="music_sheet_text_primary">#FFFFFFFF</color>
+    <color name="music_sheet_text_secondary">#BBFFFFFF</color>
+    <color name="music_sheet_text_tertiary">#8CFFFFFF</color>
+    <color name="music_sheet_text_hint">#66FFFFFF</color>
+    <color name="music_sheet_card">#FF1E1F26</color>
+    <color name="music_sheet_chip_bg">#FF2A2B33</color>
+    <color name="music_sheet_surface_alt">#FF23242C</color>
+    <color name="music_sheet_surface_pressed">#FF34353F</color>
+    <color name="music_sheet_divider">#1FFFFFFF</color>
+    <color name="music_sheet_check">#FF3EB489</color>
+    <color name="music_sheet_danger">#FFFF6B6B</color>
+    <color name="music_sheet_glass_fill">#33FFFFFF</color>
+    <color name="music_sheet_glass_fill_top">#4DFFFFFF</color>
+    <color name="music_sheet_glass_stroke">#33FFFFFF</color>
+    <color name="music_sheet_mode_stroke">#99FFFFFF</color>
+</resources>
