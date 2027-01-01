@@ -1,0 +1,1577 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- ============ 顶部：X 关闭 + 标题信息 + 投屏 / 弹幕开关 + 画中画 + 菜单 ============ -->
+    <LinearLayout
+        android:id="@+id/player_top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="@drawable/bg_player_top_gradient"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingLeft="14dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="10dp">
+
+        <!-- 关闭钮：无底托白色 X（原 tv_back id 与返回逻辑不变） -->
+        <ImageView
+            android:id="@+id/tv_back"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@null"
+            android:clickable="true"
+            android:focusable="false"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_player_x"
+            android:visibility="invisible"
+            tools:ignore="ContentDescription"
+            tools:visibility="visible" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginLeft="10dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginRight="8dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/tv_top_l_container"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="start|center_vertical"
+                android:orientation="vertical"
+                android:tag="tv_top_container"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:id="@+id/tv_info_name1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    tools:text="沧元图" />
+
+                <!-- 集数行：集名 + 全屏状态下的实时网速 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_episode_sub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:textColor="#B3FFFFFF"
+                        android:textSize="12sp"
+                        android:visibility="gone"
+                        tools:text="第 98 集 · 战神"
+                        tools:visibility="visible" />
+
+                    <TextView
+                        android:id="@+id/tv_net_speed_left"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:textColor="#B3FFFFFF"
+                        android:textSize="11sp"
+                        android:visibility="gone"
+                        tools:text="12.4Mbps"
+                        tools:visibility="visible" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_quality_badge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="18dp"
+                        android:background="@drawable/bg_player_quality_badge"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:minWidth="26dp"
+                        android:paddingStart="4dp"
+                        android:paddingLeft="4dp"
+                        android:paddingEnd="4dp"
+                        android:paddingRight="4dp"
+                        android:singleLine="true"
+                        android:textColor="#EAD8A6"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:visibility="gone"
+                        tools:text="4K"
+                        tools:visibility="visible" />
+
+                    <TextView
+                        android:id="@+id/tv_videosize"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginLeft="8dp"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:tag="vod_video_size"
+                        android:textColor="#99FFFFFF"
+                        android:textSize="11sp"
+                        tools:text="3840×2160" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tv_top_r_container"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginLeft="8dp"
+                android:gravity="end|center_vertical"
+                android:orientation="vertical"
+                android:tag="tv_top_container"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:id="@+id/tv_screen_display"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical|end"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/net_play_speed"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:tag="vod_control_pause_time"
+                        android:textColor="#B3FFFFFF"
+                        android:textSize="11sp"
+                        tools:ignore="RtlSymmetry"
+                        tools:text="814 KB/s" />
+
+                    <TextView
+                        android:id="@+id/tv_seek_time"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginLeft="10dp"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:tag="vod_control_pause_time"
+                        android:text="@string/_00_00_00_00"
+                        android:textColor="#B3FFFFFF"
+                        android:textSize="11sp"
+                        tools:ignore="RtlSymmetry" />
+
+                    <TextView
+                        android:id="@+id/tv_sys_time"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginLeft="10dp"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:tag="vod_control_pause_time"
+                        android:text="@string/_00_00_00"
+                        android:textColor="#B3FFFFFF"
+                        android:textSize="11sp"
+                        tools:ignore="RtlSymmetry" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_play_load_net_speed_right_top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:tag="vod_control_pause_time"
+                    android:text="@string/_0kb_s"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="10sp"
+                    android:visibility="gone"
+                    tools:ignore="RtlSymmetry" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- 投屏入口；弹幕快捷开关紧随其右侧，详情页与全屏位置保持一致 -->
+        <ImageView
+            android:id="@+id/play_cast"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="4dp"
+            android:layout_marginRight="4dp"
+            android:background="@null"
+            android:clickable="true"
+            android:focusable="false"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_player_cast"
+            tools:ignore="ContentDescription" />
+
+        <!-- 弹幕快捷开关：紧贴投屏按钮右侧；单击开关、长按打开弹幕设置 -->
+        <TextView
+            android:id="@+id/btn_danmu"
+            android:layout_width="52dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="2dp"
+            android:layout_marginLeft="2dp"
+            android:layout_marginEnd="4dp"
+            android:layout_marginRight="4dp"
+            android:background="@drawable/bg_player_switch_off"
+            android:clickable="true"
+            android:focusable="false"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="弹"
+            android:textColor="#B3FFFFFF"
+            android:textSize="12sp"
+            android:contentDescription="弹幕开关"
+            android:visibility="visible"
+            tools:visibility="visible" />
+
+        <!-- 画中画：无底托白图标，紧邻右侧菜单圆钮 -->
+        <ImageView
+            android:id="@+id/tv_pip"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center_vertical"
+            android:background="@null"
+            android:clickable="true"
+            android:focusable="false"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_player_pip_ref"
+            android:visibility="invisible"
+            tools:ignore="ContentDescription"
+            tools:visibility="visible" />
+
+        <!-- 菜单：无底托 2×2 空心圆环图标（继续展开原扇形功能菜单） -->
+        <ImageView
+            android:id="@+id/iv_player_menu"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="6dp"
+            android:layout_marginLeft="6dp"
+            android:background="@null"
+            android:clickable="true"
+            android:focusable="false"
+            android:padding="7dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_player_grid"
+            tools:ignore="ContentDescription" />
+    </LinearLayout>
+
+    <!-- ============ 字幕 / 歌词 ============ -->
+    <com.github.tvbox.osc.subtitle.widget.SimpleSubtitleView
+        android:id="@+id/subtitle_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:gravity="center"
+        android:paddingLeft="16dp"
+        android:paddingTop="12dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="12dp"
+        android:text=""
+        android:textColor="#ffffff"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <androidx.media3.ui.SubtitleView
+        android:id="@+id/exo_subtitle_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <com.github.tvbox.osc.subtitle.widget.SimpleSubtitleView
+        android:id="@+id/lyric_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:paddingLeft="8dp"
+        android:paddingTop="16dp"
+        android:paddingRight="8dp"
+        android:paddingBottom="16dp"
+        android:text=""
+        android:textColor="#00ff00"
+        android:textSize="20sp"
+        android:textScaleX="1.1"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <!-- ============ 暂停遮罩 ============ -->
+    <FrameLayout
+        android:id="@+id/tv_pause_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:tag="vod_control_pause"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:id="@+id/tv_info_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:layout_marginStart="12dp"
+            android:layout_marginLeft="12dp"
+            android:layout_marginTop="52dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginRight="12dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="http://"
+            android:textColor="#E6FFFFFF"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <!-- 中央只保留大号播放图标，无底托（与底部播放三角同造型，细暗描边适配亮画面） -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:background="@null"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:padding="0dp"
+                android:src="@drawable/ic_player_center_play"
+                tools:ignore="ContentDescription" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- ============ 底部控制条 ============
+         一套控件、两种排布（由 VodController.applyControlBarMode() 在运行时重排）：
+         竖屏内嵌预览：[播放] [进度条] [竖屏] [全屏] 单行
+         全屏（横屏或竖屏）：独立进度条行在上；按钮行保持左侧[播放 下一集 倍速]、右侧[画面比例 选集] -->
+    <LinearLayout
+        android:id="@+id/bottom_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_player_bottom_gradient"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingLeft="16dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="18dp"
+        android:paddingRight="18dp"
+        android:paddingBottom="14dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:id="@+id/bottom_row_primary"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- 播放 / 暂停：无底托大三角（示意排版） -->
+            <LinearLayout
+                android:id="@+id/btn_play_pause"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center_vertical"
+                android:background="@null"
+                android:clickable="true"
+                android:focusable="false"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/iv_play_pause"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_player_play"
+                    tools:ignore="ContentDescription" />
+            </LinearLayout>
+
+            <!-- 进度条：竖屏与播放键同行，横屏上移为独立一行 -->
+            <LinearLayout
+                android:id="@+id/bottom_progress_row"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="4dp"
+                android:layout_marginLeft="4dp"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/curr_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="end|center_vertical"
+                    android:includeFontPadding="false"
+                    android:minWidth="40dp"
+                    android:text="@string/_00_00"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="12sp"
+                    tools:ignore="RtlSymmetry" />
+
+                <SeekBar
+                    android:id="@+id/seekBar"
+                    android:layout_width="0dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginLeft="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:layout_marginRight="12dp"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:max="1000"
+                    android:maxHeight="4dp"
+                    android:minHeight="4dp"
+                    android:progressDrawable="@drawable/shape_player_control_vod_seek"
+                    android:splitTrack="false"
+                    android:thumb="@drawable/shape_player_control_vod_seek_thumb"
+                    android:thumbOffset="8dp" />
+
+                <TextView
+                    android:id="@+id/total_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="start|center_vertical"
+                    android:includeFontPadding="false"
+                    android:minWidth="40dp"
+                    android:text="@string/_00_00"
+                    android:textColor="#E6FFFFFF"
+                    android:textSize="12sp"
+                    tools:ignore="RtlSymmetry" />
+            </LinearLayout>
+
+            <!-- 下一集：仅横屏显示，无底托白图标 -->
+            <ImageView
+                android:id="@+id/play_next"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="10dp"
+                android:layout_marginLeft="10dp"
+                android:background="@null"
+                android:clickable="true"
+                android:focusable="false"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_player_next"
+                android:visibility="gone"
+                tools:ignore="ContentDescription"
+                tools:visibility="visible" />
+
+            <!-- 倍速：横屏左组深炭灰胶囊（1×） -->
+            <TextView
+                android:id="@+id/play_speed"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="20dp"
+                android:layout_marginLeft="20dp"
+                android:background="@drawable/bg_player_btn_pill"
+                android:clickable="true"
+                android:focusable="false"
+                android:gravity="center"
+                android:minWidth="54dp"
+                android:paddingStart="14dp"
+                android:paddingLeft="14dp"
+                android:paddingEnd="14dp"
+                android:paddingRight="14dp"
+                android:singleLine="true"
+                android:text="1×"
+                android:textColor="#F2FFFFFF"
+                android:textSize="12sp"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <!-- 原弹幕小齿轮：改由长按「弹」胶囊打开，保留 id 隐藏兼容 -->
+            <ImageView
+                android:id="@+id/btn_danmu_cfg"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:clickable="true"
+                android:focusable="false"
+                android:padding="7dp"
+                android:src="@drawable/icon_setting"
+                android:visibility="gone"
+                tools:ignore="ContentDescription" />
+
+            <!-- 中缝空白：把画面比例图标与选集推到最右侧 -->
+            <View
+                android:id="@+id/bottom_spacer"
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:visibility="gone" />
+
+            <!-- 画面比例：无底托「圆角矩形+旋转箭头」图标钮，点击弹原画面比例菜单 -->
+            <ImageView
+                android:id="@+id/play_scale"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="16dp"
+                android:layout_marginRight="16dp"
+                android:background="@null"
+                android:clickable="true"
+                android:focusable="false"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_player_aspect_ratio"
+                android:tint="#FFFFFFFF"
+                android:visibility="gone"
+                tools:ignore="ContentDescription"
+                tools:visibility="visible" />
+
+            <!-- 选集：无底托列表图标 + 文字，调起原剧集选择弹窗（本地播放无选集时隐藏） -->
+            <LinearLayout
+                android:id="@+id/btn_episode_list"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_gravity="center_vertical"
+                android:background="@null"
+                android:clickable="true"
+                android:focusable="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="6dp"
+                android:paddingLeft="6dp"
+                android:paddingEnd="6dp"
+                android:paddingRight="6dp"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_player_episodes"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginLeft="5dp"
+                    android:singleLine="true"
+                    android:text="选集"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- 竖屏：仅竖屏显示（切到 / 退出竖屏满屏） -->
+            <LinearLayout
+                android:id="@+id/btn_portrait"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="6dp"
+                android:layout_marginLeft="6dp"
+                android:background="@null"
+                android:clickable="true"
+                android:focusable="false"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingStart="6dp"
+                android:paddingLeft="6dp"
+                android:paddingEnd="8dp"
+                android:paddingRight="8dp">
+
+                <ImageView
+                    android:id="@+id/iv_portrait"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_player_portrait"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:id="@+id/tv_portrait"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginLeft="4dp"
+                    android:singleLine="true"
+                    android:text="竖屏"
+                    android:textColor="#F2FFFFFF"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- 全屏：竖屏与 TV 显示 -->
+            <LinearLayout
+                android:id="@+id/btn_fullscreen"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="6dp"
+                android:layout_marginLeft="6dp"
+                android:background="@null"
+                android:clickable="true"
+                android:focusable="false"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingStart="6dp"
+                android:paddingLeft="6dp"
+                android:paddingEnd="6dp"
+                android:paddingRight="6dp">
+
+                <ImageView
+                    android:id="@+id/iv_fullscreen"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_player_fullscreen_line"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginLeft="4dp"
+                    android:singleLine="true"
+                    android:text="全屏"
+                    android:textColor="#F2FFFFFF"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ============ 抽屉遮罩 ============ -->
+    <View
+        android:id="@+id/drawer_scrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#73000000"
+        android:clickable="true"
+        android:focusable="false"
+        android:visibility="gone" />
+
+    <!-- ============ 设置抽屉（横屏从右向左滑出 / 竖屏自底部升起） ============ -->
+    <LinearLayout
+        android:id="@+id/player_more_panel"
+        android:layout_width="308dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:layout_margin="8dp"
+        android:background="@drawable/bg_player_drawer"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingLeft="14dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="14dp"
+        android:paddingRight="14dp"
+        android:paddingBottom="10dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="播放设置"
+                android:textColor="@color/ui_text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/iv_drawer_close"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:background="@drawable/bg_player_drawer_icon"
+                android:clickable="true"
+                android:focusable="false"
+                android:padding="7dp"
+                android:src="@drawable/ic_player_close"
+                android:tint="@color/ui_icon"
+                tools:ignore="ContentDescription" />
+        </LinearLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:layout_weight="1"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- ===== 默认键：下拉框 ===== -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="34dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="62dp"
+                        android:layout_height="wrap_content"
+                        android:text="播放器"
+                        android:textColor="@color/ui_text_secondary"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/play_player"
+                        android:layout_width="0dp"
+                        android:layout_height="30dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_player_drawer_spinner"
+                        android:clickable="true"
+                        android:drawableEnd="@drawable/ic_player_arrow_down_themed"
+                        android:drawablePadding="6dp"
+                        android:drawableRight="@drawable/ic_player_arrow_down_themed"
+                        android:ellipsize="end"
+                        android:focusable="false"
+                        android:gravity="center_vertical"
+                        android:paddingLeft="10dp"
+                        android:paddingRight="10dp"
+                        android:singleLine="true"
+                        android:text="IJK"
+                        android:textColor="@color/ui_text_primary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/row_codec"
+                    android:layout_width="match_parent"
+                    android:layout_height="34dp"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="62dp"
+                        android:layout_height="wrap_content"
+                        android:text="解码"
+                        android:textColor="@color/ui_text_secondary"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/play_ijk"
+                        android:layout_width="0dp"
+                        android:layout_height="30dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_player_drawer_spinner"
+                        android:clickable="true"
+                        android:drawableEnd="@drawable/ic_player_arrow_down_themed"
+                        android:drawablePadding="6dp"
+                        android:drawableRight="@drawable/ic_player_arrow_down_themed"
+                        android:ellipsize="end"
+                        android:focusable="false"
+                        android:gravity="center_vertical"
+                        android:paddingLeft="10dp"
+                        android:paddingRight="10dp"
+                        android:singleLine="true"
+                        android:text="硬解"
+                        android:textColor="@color/ui_text_primary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- 画面比例已移到播放条上（倍速左侧），抽屉里不再重复一份 -->
+
+                <!-- ===== 片头片尾 ===== -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="片头片尾"
+                    android:textColor="@color/ui_text_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/play_time_start"
+                        android:layout_width="0dp"
+                        android:layout_height="34dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_player_drawer_chip"
+                        android:clickable="true"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:singleLine="true"
+                        android:text="片头"
+                        android:textColor="@color/ui_text_primary"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/play_time_end"
+                        android:layout_width="0dp"
+                        android:layout_height="34dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginLeft="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_player_drawer_chip"
+                        android:clickable="true"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:singleLine="true"
+                        android:text="片尾"
+                        android:textColor="@color/ui_text_primary"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/play_time_reset"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginLeft="6dp"
+                        android:background="@drawable/bg_player_drawer_chip"
+                        android:clickable="true"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp"
+                        android:singleLine="true"
+                        android:text="重置"
+                        android:textColor="@color/ui_text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="点击记录当前位置；长按后左右滑动可微调秒数"
+                    android:textColor="@color/ui_text_tertiary"
+                    android:textSize="10sp" />
+
+                <!-- ===== 定时暂停 / 后台音频 ===== -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="定时与后台"
+                    android:textColor="@color/ui_text_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="34dp"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="62dp"
+                        android:layout_height="wrap_content"
+                        android:text="定时暂停"
+                        android:textColor="@color/ui_text_secondary"
+                        android:textSize="12sp" />
+
+                    <HorizontalScrollView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fillViewport="false"
+                        android:focusable="false"
+                        android:focusableInTouchMode="false"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/play_timer_off"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:background="@drawable/bg_player_drawer_chip"
+                                android:clickable="true"
+                                android:focusable="false"
+                                android:gravity="center"
+                                android:paddingLeft="9dp"
+                                android:paddingRight="9dp"
+                                android:singleLine="true"
+                                android:text="关闭"
+                                android:textColor="@color/ui_text_primary"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/play_timer_15"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:layout_marginStart="5dp"
+                                android:layout_marginLeft="5dp"
+                                android:background="@drawable/bg_player_drawer_chip"
+                                android:clickable="true"
+                                android:focusable="false"
+                                android:gravity="center"
+                                android:paddingLeft="9dp"
+                                android:paddingRight="9dp"
+                                android:singleLine="true"
+                                android:text="15分"
+                                android:textColor="@color/ui_text_primary"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/play_timer_30"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:layout_marginStart="5dp"
+                                android:layout_marginLeft="5dp"
+                                android:background="@drawable/bg_player_drawer_chip"
+                                android:clickable="true"
+                                android:focusable="false"
+                                android:gravity="center"
+                                android:paddingLeft="9dp"
+                                android:paddingRight="9dp"
+                                android:singleLine="true"
+                                android:text="30分"
+                                android:textColor="@color/ui_text_primary"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/play_timer_45"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:layout_marginStart="5dp"
+                                android:layout_marginLeft="5dp"
+                                android:background="@drawable/bg_player_drawer_chip"
+                                android:clickable="true"
+                                android:focusable="false"
+                                android:gravity="center"
+                                android:paddingLeft="9dp"
+                                android:paddingRight="9dp"
+                                android:singleLine="true"
+                                android:text="45分"
+                                android:textColor="@color/ui_text_primary"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/play_timer_60"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:layout_marginStart="5dp"
+                                android:layout_marginLeft="5dp"
+                                android:background="@drawable/bg_player_drawer_chip"
+                                android:clickable="true"
+                                android:focusable="false"
+                                android:gravity="center"
+                                android:paddingLeft="9dp"
+                                android:paddingRight="9dp"
+                                android:singleLine="true"
+                                android:text="60分"
+                                android:textColor="@color/ui_text_primary"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/play_timer_90"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:layout_marginStart="5dp"
+                                android:layout_marginLeft="5dp"
+                                android:background="@drawable/bg_player_drawer_chip"
+                                android:clickable="true"
+                                android:focusable="false"
+                                android:gravity="center"
+                                android:paddingLeft="9dp"
+                                android:paddingRight="9dp"
+                                android:singleLine="true"
+                                android:text="90分"
+                                android:textColor="@color/ui_text_primary"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/play_timer_120"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:layout_marginStart="5dp"
+                                android:layout_marginLeft="5dp"
+                                android:background="@drawable/bg_player_drawer_chip"
+                                android:clickable="true"
+                                android:focusable="false"
+                                android:gravity="center"
+                                android:paddingLeft="9dp"
+                                android:paddingRight="9dp"
+                                android:singleLine="true"
+                                android:text="120分"
+                                android:textColor="@color/ui_text_primary"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </HorizontalScrollView>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="34dp"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/play_sleep_timer_input"
+                        android:layout_width="0dp"
+                        android:layout_height="30dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_player_drawer_spinner"
+                        android:gravity="center_vertical"
+                        android:hint="自定义分钟（1-600）"
+                        android:imeOptions="actionDone"
+                        android:importantForAutofill="no"
+                        android:inputType="number"
+                        android:paddingLeft="10dp"
+                        android:paddingRight="10dp"
+                        android:singleLine="true"
+                        android:textColor="@color/ui_text_primary"
+                        android:textColorHint="@color/ui_text_hint"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/play_sleep_timer_set"
+                        android:layout_width="wrap_content"
+                        android:layout_height="30dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginLeft="6dp"
+                        android:background="@drawable/bg_player_drawer_chip"
+                        android:clickable="true"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:paddingLeft="10dp"
+                        android:paddingRight="10dp"
+                        android:singleLine="true"
+                        android:text="设定"
+                        android:textColor="@color/ui_text_primary"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/play_sleep_timer_state"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="到点自动暂停；看视频时会弹出提醒"
+                    android:textColor="@color/ui_text_tertiary"
+                    android:textSize="10sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="34dp"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="62dp"
+                        android:layout_height="wrap_content"
+                        android:text="后台音频"
+                        android:textColor="@color/ui_text_secondary"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/play_audio_only"
+                        android:layout_width="0dp"
+                        android:layout_height="30dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_player_drawer_chip"
+                        android:clickable="true"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:singleLine="true"
+                        android:text="关闭"
+                        android:textColor="@color/ui_text_primary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="仅播放声音、关闭画面，熄屏也能继续听"
+                    android:textColor="@color/ui_text_tertiary"
+                    android:textSize="10sp" />
+
+                <!-- ===== 其他 ===== -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="其他"
+                    android:textColor="@color/ui_text_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fillViewport="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/play_btn_group"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/play_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_marginRight="6dp"
+                            android:paddingTop="5dp"
+                            android:paddingBottom="5dp"
+                            android:singleLine="true"
+                            android:text="播放"
+                            android:textColor="@color/ui_text_secondary"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/play_retry"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_marginRight="6dp"
+                            android:background="@drawable/bg_player_drawer_chip"
+                            android:clickable="true"
+                            android:focusable="false"
+                            android:focusableInTouchMode="false"
+                            android:paddingLeft="10dp"
+                            android:paddingTop="5dp"
+                            android:paddingRight="10dp"
+                            android:paddingBottom="5dp"
+                            android:singleLine="true"
+                            android:text="重播"
+                            android:textColor="@color/ui_text_primary"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/play_refresh"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_marginRight="6dp"
+                            android:background="@drawable/bg_player_drawer_chip"
+                            android:clickable="true"
+                            android:focusable="false"
+                            android:focusableInTouchMode="false"
+                            android:paddingLeft="10dp"
+                            android:paddingTop="5dp"
+                            android:paddingRight="10dp"
+                            android:paddingBottom="5dp"
+                            android:singleLine="true"
+                            android:text="刷新"
+                            android:textColor="@color/ui_text_primary"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/play_time_start_end_text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_marginRight="6dp"
+                            android:paddingTop="5dp"
+                            android:paddingBottom="5dp"
+                            android:singleLine="true"
+                            android:text="片头尾"
+                            android:textColor="@color/ui_text_secondary"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/zimu_select"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_marginRight="6dp"
+                            android:background="@drawable/bg_player_drawer_chip"
+                            android:clickable="true"
+                            android:focusable="false"
+                            android:focusableInTouchMode="false"
+                            android:paddingLeft="10dp"
+                            android:paddingTop="5dp"
+                            android:paddingRight="10dp"
+                            android:paddingBottom="5dp"
+                            android:singleLine="true"
+                            android:text="字幕"
+                            android:textColor="@color/ui_text_primary"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/audio_track_select"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_marginRight="6dp"
+                            android:background="@drawable/bg_player_drawer_chip"
+                            android:clickable="true"
+                            android:focusable="false"
+                            android:focusableInTouchMode="false"
+                            android:paddingLeft="10dp"
+                            android:paddingTop="5dp"
+                            android:paddingRight="10dp"
+                            android:paddingBottom="5dp"
+                            android:singleLine="true"
+                            android:text="音轨"
+                            android:textColor="@color/ui_text_primary"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/video_track_select"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_marginRight="6dp"
+                            android:background="@drawable/bg_player_drawer_chip"
+                            android:clickable="true"
+                            android:focusable="false"
+                            android:focusableInTouchMode="false"
+                            android:paddingLeft="10dp"
+                            android:paddingTop="5dp"
+                            android:paddingRight="10dp"
+                            android:paddingBottom="5dp"
+                            android:singleLine="true"
+                            android:text="视轨"
+                            android:textColor="@color/ui_text_primary"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/landscape_portrait"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_marginRight="6dp"
+                            android:background="@drawable/bg_player_drawer_chip"
+                            android:clickable="true"
+                            android:focusable="false"
+                            android:focusableInTouchMode="false"
+                            android:paddingLeft="10dp"
+                            android:paddingTop="5dp"
+                            android:paddingRight="10dp"
+                            android:paddingBottom="5dp"
+                            android:singleLine="true"
+                            android:text="横竖屏"
+                            android:textColor="@color/ui_text_primary"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/screen_display"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_marginRight="6dp"
+                            android:background="@drawable/bg_player_drawer_chip"
+                            android:clickable="true"
+                            android:focusable="false"
+                            android:focusableInTouchMode="false"
+                            android:paddingLeft="10dp"
+                            android:paddingTop="5dp"
+                            android:paddingRight="10dp"
+                            android:paddingBottom="5dp"
+                            android:singleLine="true"
+                            android:text="屏显"
+                            android:textColor="@color/ui_text_primary"
+                            android:textSize="12sp"
+                            android:visibility="visible" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <!-- 解析线路 -->
+                <LinearLayout
+                    android:id="@+id/parse_root"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_marginRight="6dp"
+                        android:text="解析"
+                        android:textColor="@color/ui_text_secondary"
+                        android:textSize="11sp" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/mGridParseView"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clipChildren="false"
+                        android:clipToPadding="false" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+
+    <!-- ============ 中央提示气泡 ============ -->
+    <TextView
+        android:id="@+id/tv_slide_progress_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_player_toast"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:gravity="center"
+        android:minWidth="96dp"
+        android:paddingLeft="18dp"
+        android:paddingTop="12dp"
+        android:paddingRight="18dp"
+        android:paddingBottom="12dp"
+        android:tag="vod_control_slide_info"
+        android:textAlignment="gravity"
+        android:textColor="#FFFFFFFF"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        tools:text="100" />
+
+    <!-- 快进快退 / 滑动进度提示：去掉外框与图标，仅保留原文字（加轻阴影保证亮画面可读） -->
+    <LinearLayout
+        android:id="@+id/tv_progress_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="64dp"
+        android:background="@null"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ImageView
+            android:id="@+id/tv_progress_icon"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:visibility="gone"
+            tools:src="@drawable/exo_icon_rewind" />
+
+        <TextView
+            android:id="@+id/tv_progress_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:shadowColor="#66000000"
+            android:shadowDy="1"
+            android:shadowRadius="4"
+            android:textColor="#FFFFFFFF"
+            android:textSize="14sp"
+            tools:text="快进 15 秒" />
+    </LinearLayout>
+
+    <!-- 长按加速提示：悬浮在画面顶部（留出系统栏 / 刘海距离），无底框纯文字（带轻阴影保证可读），
+         主行是当前倍速，下面小字提示正确手势（左右滑动 0.2 一档变速，上滑固定） -->
+    <LinearLayout
+        android:id="@+id/tv_speed_boost"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal|top"
+        android:layout_marginTop="44dp"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:id="@+id/tv_speed_boost_value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:shadowColor="#66000000"
+            android:shadowDy="1"
+            android:shadowRadius="4"
+            android:text="1.0x"
+            android:textColor="#F2FFFFFF"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            tools:text="2.0x" />
+
+        <TextView
+            android:id="@+id/tv_speed_boost_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:shadowColor="#66000000"
+            android:shadowDy="1"
+            android:shadowRadius="3"
+            android:text="左右滑动调整倍速 · 上滑固定"
+            android:textColor="#CCFFFFFF"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_gravity="center"
+        android:indeterminateBehavior="repeat"
+        android:indeterminateDrawable="@drawable/anim_loading"
+        android:indeterminateOnly="true"
+        android:tag="vod_control_loading"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tv_play_load_net_speed"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="40dp"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:tag="play_load_net_speed"
+        android:text="0"
+        android:textColor="#B3FFFFFF"
+        android:textSize="11sp" />
+
+    <!-- 屏幕锁定：左中 / 右中对称线性开锁图标，无底托；显隐交给 lock_wrap_* 容器 -->
+    <FrameLayout
+        android:id="@+id/lock_wrap_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="24dp"
+        android:layout_marginLeft="24dp"
+        android:visibility="invisible"
+        tools:visibility="visible">
+
+        <ImageView
+            android:id="@+id/tv_lock"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@null"
+            android:clickable="true"
+            android:focusable="false"
+            android:padding="10dp"
+            android:src="@drawable/icon_unlock"
+            tools:ignore="ContentDescription" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/lock_wrap_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="24dp"
+        android:layout_marginRight="24dp"
+        android:visibility="invisible"
+        tools:visibility="visible">
+
+        <ImageView
+            android:id="@+id/tv_lock_right"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@null"
+            android:clickable="true"
+            android:focusable="false"
+            android:padding="10dp"
+            android:src="@drawable/icon_unlock"
+            tools:ignore="ContentDescription" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/play_speed_3_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="64dp"
+        android:background="@drawable/bg_speed_indicator"
+        android:padding="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tv_speed_3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="3.0 X"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+</FrameLayout>
