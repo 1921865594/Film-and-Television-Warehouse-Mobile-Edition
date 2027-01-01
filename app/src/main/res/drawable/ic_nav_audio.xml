@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 与首页其余导航图标统一为 24dp 矢量尺寸。 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M8,5.2 L21.5,2.2 V15.1a4.1,4.1 0,1 1,-2.4 -3.8 V7.1 L10.4,9.1 V18a4.1,4.1 0,1 1,-2.4 -3.8z" />
+</vector>
