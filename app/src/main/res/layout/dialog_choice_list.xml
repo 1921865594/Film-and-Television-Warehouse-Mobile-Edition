@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  通用单选列表对话框（站点选择、分类选择等）：
+  iOS 玻璃质感 —— 半透明蒙层 + 居中玻璃卡（bg_glass_alert，日/夜主题翻色），
+  列表行用 bg_choice_row 玻璃底 + 选中态强调描边，底部「取消」玻璃 chip。
+  列表高度由 ChoiceListDialog 按条目数设置，选项少时卡片自适应收紧。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <View
+        android:id="@+id/scrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#40000000" />
+
+    <!-- P5b1：scrim 留根层保持全屏，内层 content 容器承接 insets -->
+    <FrameLayout
+        android:id="@+id/dialogContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_glass_alert"
+        android:clickable="true"
+        android:focusable="true"
+        android:orientation="vertical"
+        android:paddingLeft="20dp"
+        android:paddingTop="22dp"
+        android:paddingRight="20dp"
+        android:paddingBottom="16dp">
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textColor="@color/dialog_text_primary"
+            android:textSize="@dimen/ts_20"
+            android:textStyle="bold" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:overScrollMode="never"
+            android:scrollbars="vertical" />
+
+        <TextView
+            android:id="@+id/btnCancel"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/vs_108"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_glass_chip"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/action_cancel"
+            android:textColor="@color/dialog_text_primary"
+            android:textSize="@dimen/ts_18" />
+    </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

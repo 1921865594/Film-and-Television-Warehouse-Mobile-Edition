@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  播放器选集面板（样式对齐弹幕对话框）：
+  半透明玻璃悬浮卡（bg_danmu_panel）+ 头部圆徽标/标题/关闭 + 每 50 集分段 tab（≤50 集隐藏 tab 栏）+ 单列剧集列表。
+  卡片宽高由代码按屏幕横竖屏计算；点卡片外区域关闭。-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/dialog_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clickable="true"
+    android:focusable="false"
+    android:gravity="end|center_vertical"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:id="@+id/dialog_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_danmu_panel"
+        android:clickable="true"
+        android:focusable="false"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <!-- 头部：圆形「集」徽标 + 剧名 + 右侧固定关闭钮（ConstraintLayout 锚定最右端） -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/episode_badge"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_glass_card_circle"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="集"
+                android:textColor="@color/ui_text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/episode_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:text="选集"
+                android:textColor="@color/ui_text_primary"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/iv_close"
+                app:layout_constraintStart_toEndOf="@id/episode_badge"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/iv_close"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="0dp"
+                android:background="@drawable/bg_glass_card_circle"
+                android:clickable="true"
+                android:contentDescription="@null"
+                android:focusable="false"
+                android:padding="9dp"
+                android:src="@drawable/ic_player_close"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:tint="@color/ui_text_primary" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:id="@+id/episode_summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
+            android:singleLine="true"
+            android:textColor="@color/ui_text_secondary"
+            android:textSize="11sp" />
+
+        <!-- 分段标签栏：每 50 集一个 tab（1-50、51-100…），总集数 ≤50 时整体 GONE -->
+        <HorizontalScrollView
+            android:id="@+id/episode_tab_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_danmu_chip"
+            android:fillViewport="true"
+            android:overScrollMode="never"
+            android:padding="2dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/episode_tabs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <!-- 单列剧集列表（纵向 LinearLayoutManager，代码中设置） -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/episode_list"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingBottom="2dp"
+            android:scrollbars="none" />
+    </LinearLayout>
+</LinearLayout>
