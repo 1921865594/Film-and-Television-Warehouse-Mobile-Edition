@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 11+ 的「管理所有文件」特殊权限，用于按用户要求写入公共 Download/MBox。 -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <!-- Android 9/10 的旧版存储授权；Android 10 使用 MediaStore 兼容分区存储。 -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- 投屏后台监控：防止设备休眠时暂停 DLNA 轮询与自动连播回调。 -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- targetSdk 34+ 前台服务必须按类型声明对应权限，否则启动即抛 MissingForegroundServiceTypeException -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <!-- targetSdk 33+ 通知需运行时授权，否则音乐/下载前台服务通知不显示 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- 视频小窗（悬浮窗）播放：WindowManager TYPE_APPLICATION_OVERLAY 需要此项 -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- 小窗「回到全屏」时把退到后台的播放任务拉回前台 -->
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+    <!-- 长按加速「右滑固定倍速」的触感反馈 -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- 屏幕对传（时间频闪）接收端实时摄像头解码 -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+
+    <!-- targetSdk 30+ 包可见性：音效能力探测用 resolveActivity 查这些入口，
+         不声明则一律返回 null（表现为「未探测到」，不会误报支持） -->
+    <queries>
+        <intent>
+            <action android:name="android.settings.SOUND_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="miui.intent.action.SOUND_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="miui.intent.action.MI_SOUND_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="com.vivo.settings.SOUND_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="com.vivo.audio.action.SOUND_EFFECT_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="com.oplus.audio.action.SOUND_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="com.oppo.audio.action.SOUND_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="com.honor.intent.action.SOUND_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="com.hihonor.intent.action.SOUND_SETTINGS" />
+        </intent>
+    </queries>
+
+    <!-- P6：targetSdk 36 下预测返回默认启用且不再调用 onBackPressed；显式声明，
+         由 BaseActivity 的平台 OnBackInvokedCallback 单点转发到 OnBackPressedDispatcher -->
+    <application
+        android:name=".base.App"
+        android:allowBackup="true"
+        android:banner="@drawable/app_banner"
+        android:configChanges="orientation|keyboardHidden|screenSize"
+        android:enableOnBackInvokedCallback="true"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:requestLegacyExternalStorage="true"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme.NoActionBar"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".ui.activity.HomeActivity"
+            android:configChanges="uiMode"
+            android:exported="true"
+            android:launchMode="singleTop">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.activity.live.LivePlayActivity"
+            android:configChanges="uiMode" />
+        <activity
+            android:name=".ui.activity.vod.SourceResultActivity"
+            />
+        <activity
+            android:name=".ui.activity.music.AudioPlayerActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:launchMode="singleTop" />
+        <activity
+            android:name=".ui.activity.music.MusicAirSendActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.activity.music.MusicAirReceiveActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.activity.vod.DetailActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode"
+            android:supportsPictureInPicture="true"
+            android:launchMode="singleTask"
+            android:excludeFromRecents="true"
+            />
+        <activity
+            android:name=".ui.activity.vod.PushActivity"
+            />
+        <activity
+            android:name=".ui.activity.vod.SearchActivity"
+            android:windowSoftInputMode="stateHidden|adjustResize"
+            />
+        <activity
+            android:name=".ui.activity.vod.FastSearchActivity"
+            />
+        <activity
+            android:name=".ui.activity.vod.DiscoverActivity"
+            />
+        <activity
+            android:name=".ui.activity.SettingActivity"
+            />
+        <activity
+            android:name=".ui.activity.MineSettingActivity"
+            android:windowSoftInputMode="stateHidden|adjustResize"
+            />
+        <activity
+            android:name=".ui.activity.ApiSettingActivity"
+            android:windowSoftInputMode="stateHidden|adjustResize"
+            />
+        <!-- 旧版扫一扫 / TVBox 推送端口 / 网盘 Token 完整功能链 -->
+        <activity
+            android:name=".ui.activity.ScanActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+        <activity
+            android:name=".ui.activity.PortActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+        <activity
+            android:name=".ui.activity.CloudTokenActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity
+            android:name=".ui.activity.CloudLoginActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+        <activity
+            android:name=".ui.activity.HomeTabSettingActivity"
+            />
+        <activity
+            android:name=".ui.activity.vod.ShortDramaSourceActivity"
+            />
+        <activity
+            android:name=".ui.activity.vod.HistoryActivity"
+            />
+        <activity
+            android:name=".ui.activity.vod.CollectActivity"
+            />
+        <activity
+            android:name=".ui.activity.LocalFileActivity"
+            />
+        <activity
+            android:name=".ui.activity.vod.DownloadActivity"
+            />
+        <activity
+            android:name=".ui.activity.vod.LocalPlayActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            />
+
+        <service
+            android:name=".dlna.DLNACastService"
+            android:exported="false" />
+
+        <!-- 投屏会话常驻：通知栏控制、DLNA进度检测和投屏悬浮控制球 -->
+        <service
+            android:name=".dlna.CastSessionService"
+            android:foregroundServiceType="connectedDevice"
+            android:stopWithTask="false"
+            android:exported="false" />
+
+        <service
+            android:name=".download.DownloadService"
+            android:foregroundServiceType="dataSync"
+            android:exported="false" />
+
+        <service
+            android:name=".player.MusicPlaybackService"
+            android:foregroundServiceType="mediaPlayback"
+            android:exported="false" />
+
+        <!-- 音乐模块：通知栏 / 锁屏 / 蓝牙歌词，同时接耳机线控 -->
+        <service
+            android:name=".music.MusicNotificationService"
+            android:foregroundServiceType="mediaPlayback"
+            android:exported="false" />
+
+        <receiver
+            android:name=".receiver.SearchReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.content.movie.search.Action" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".receiver.PushReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.content.movie.push.Action" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".receiver.CustomWebReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.content.movie.custom.web.Action" />
+            </intent-filter>
+        </receiver>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <meta-data
+            android:name="design_width_in_dp"
+            android:value="360" />
+        <meta-data
+            android:name="design_height_in_dp"
+            android:value="640" />
+
+        <meta-data
+            android:name="xwalk_enable_download_mode"
+            android:value="enable" />
+        <meta-data
+            android:name="xwalk_verify"
+            android:value="disable" />
+    </application>
+
+</manifest>
